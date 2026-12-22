@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Quidcoin file stamp</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#11131f;color:#e8e8ee;line-height:1.45}
+header{background:#1d1f31;padding:12px 16px;border-bottom:1px solid #2c2f4a}header a{color:#f2d27a;text-decoration:none;font-weight:bold;font-size:18px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+h2{color:#f2d27a;font-size:19px;margin:26px 0 6px}
+.box{background:#1d1f31;border-radius:8px;padding:14px 16px;margin:10px 0}
+.note{color:#9a9cb4;font-size:13px}.mono{font-family:Consolas,monospace;word-break:break-all}
+button{background:#f2d27a;color:#11131f;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+button.alt{background:#2c2f4a;color:#e8e8ee}button:disabled{opacity:.45;cursor:default}
+input[type=text]{width:100%;box-sizing:border-box;background:#11131f;color:#e8e8ee;border:1px solid #2c2f4a;border-radius:6px;padding:8px;font-family:Consolas,monospace}
+label{display:block;margin:6px 0}.ok{color:#7be08f;font-weight:600}.bad{color:#ff8a8a;font-weight:600}
+code.cmd{display:block;background:#11131f;border:1px solid #2c2f4a;border-radius:6px;padding:8px;margin:4px 0 8px;font-family:Consolas,monospace;word-break:break-all;user-select:all}
+table{border-collapse:collapse;width:100%}td{padding:4px 6px;border-bottom:1px solid #2c2f4a;vertical-align:top}td:first-child{color:#9a9cb4;white-space:nowrap}
+a{color:#8fb4ff}
+</style>
+</head>
+<body>
+<header><a href="../index.html">Quidcoin</a> &nbsp;<span class="note">file stamp</span></header>
+<main>
+<p>Prove a file existed at a certain time. This page makes the file's fingerprint (SHA-256) <b>inside your browser</b>. Your file is never uploaded anywhere. You write the fingerprint into the chain with <b>your own wallet</b>; the small data fee goes to miners. Nobody else is involved and nothing here costs money.</p>
+
+<h2>1. Stamp a file</h2>
+<div class="box">
+<label>File: <input type="file" id="sfile"></label>
+<label><input type="radio" name="kind" value="pub" checked> <b>Public</b>: fingerprint of the file only. Anyone who has the same file can see it was stamped.</label>
+<label><input type="radio" name="kind" value="priv"> <b>Private</b> (secret salt): a random secret is mixed in and saved as a <span class="mono">.qdcsalt</span> file. Nobody can guess the file from the chain, even a short one (a bid, a price, a vote). To prove it later, show the file AND the <span class="mono">.qdcsalt</span> file.</label>
+<button id="sgo">Make fingerprint</button>
+<div id="sout"></div>
+</div>
+
+<h2>2. Check a file (and get a certificate)</h2>
+<div class="box">
+<label>File: <input type="file" id="vfile"></label>
+<label>Salt file, only for a Private stamp: <input type="file" id="vsalt" accept=".qdcsalt,.txt"></label>
+<label>Or paste a fingerprint (64 characters): <input type="text" id="vfp" placeholder="optional" spellcheck="false" autocomplete="off"></label>
+<button id="vgo">Check</button>
+<div id="vout"></div>
+</div>
+
+<h2>How this works</h2>
+<div class="box note">
+<p>Public fingerprint = SHA-256 of the file. Private fingerprint = SHA-256 of the 32 salt bytes followed by the file bytes (the same rule as the Quidcoin wallet, so stamps made here and in the wallet check the same way).</p>
+<p>The check on this page uses the fingerprint list of this explorer, which is updated a few minutes after each block. The strongest check is your own node: <span class="mono">findstamp</span> searches your own copy of the chain.</p>
+<p>The page has no server, no tracking and loads nothing from other sites. You can save it and open it offline to make fingerprints (checking needs the explorer list). A certificate is only a convenience: the proof is the chain itself.</p>
+</div>
+</main>
+<script>
+"use strict";
+// ---------- SHA-256 (streaming, so big files work) ----------
+var K=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+function Sha(){this.h=new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);this.buf=new Uint8Array(64);this.n=0;this.len=0;this.w=new Uint32Array(64);}
+Sha.prototype.block=function(b,o){var w=this.w,h=this.h,i,t1,t2;
+ for(i=0;i<16;i++)w[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];
+ for(i=16;i<64;i++){var x=w[i-15],y=w[i-2];w[i]=(((x>>>7)|(x<<25))^((x>>>18)|(x<<14))^(x>>>3))+w[i-16]+(((y>>>17)|(y<<15))^((y>>>19)|(y<<13))^(y>>>10))+w[i-7]|0;}
+ var a=h[0],c=h[2],d=h[3],e=h[4],f=h[5],g=h[6],k=h[7],bb=h[1];
+ for(i=0;i<64;i++){t1=k+(((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)))+((e&f)^(~e&g))+K[i]+w[i]|0;t2=(((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)))+((a&bb)^(a&c)^(bb&c))|0;k=g;g=f;f=e;e=d+t1|0;d=c;c=bb;bb=a;a=t1+t2|0;}
+ h[0]+=a;h[1]+=bb;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=k;};
+Sha.prototype.update=function(d){var i=0,L=d.length;this.len+=L;
+ if(this.n){while(this.n<64&&i<L)this.buf[this.n++]=d[i++];if(this.n<64)return;this.block(this.buf,0);this.n=0;}
+ for(;i+64<=L;i+=64)this.block(d,i);while(i<L)this.buf[this.n++]=d[i++];};
+Sha.prototype.hex=function(){var bits=this.len*8,p=new Uint8Array(((this.n+9+63)>>6)*64-this.n);p[0]=0x80;
+ var hi=Math.floor(bits/4294967296),lo=bits>>>0,m=p.length;p[m-8]=hi>>>24;p[m-7]=hi>>>16;p[m-6]=hi>>>8;p[m-5]=hi;p[m-4]=lo>>>24;p[m-3]=lo>>>16;p[m-2]=lo>>>8;p[m-1]=lo;
+ this.update(p);var s="";for(var i=0;i<8;i++)s+=("0000000"+this.h[i].toString(16)).slice(-8);return s;};
+function readChunk(blob){return blob.arrayBuffer?blob.arrayBuffer():new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=no;r.readAsArrayBuffer(blob)});}
+async function hashFile(file,salt,progress){var s=new Sha();if(salt)s.update(salt);var C=4<<20;
+ for(var o=0;o<file.size;o+=C){s.update(new Uint8Array(await readChunk(file.slice(o,o+C))));if(progress)progress(Math.min(100,Math.round((o+C)*100/file.size)));}
+ return s.hex();}
+// ---------- helpers ----------
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function hex(b){var s="";for(var i=0;i<b.length;i++)s+=("0"+b[i].toString(16)).slice(-2);return s}
+function unhex(s){var b=new Uint8Array(s.length/2);for(var i=0;i<b.length;i++)b[i]=parseInt(s.substr(2*i,2),16);return b}
+function isFp(s){return/^[0-9a-f]{64}$/.test(s)}
+function utc(t){return new Date(t*1000).toISOString().replace("T"," ").slice(0,16)+" UTC"}
+function download(name,data,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)}
+function nl(){return /Win/.test(navigator.platform||"")?"\r\n":"\n"}
+// Same text as the wallet and the stampfile command write.
+function saltFileText(name,salt,fp){var e=nl();return "Quidcoin private timestamp - SECRET SALT. Keep this file with your file."+e+
+ "Anyone with your file AND this salt can check the stamp. Without this salt it can never be proved."+e+
+ "file: "+name+e+"salt: "+hex(salt)+e+"fingerprint: "+fp+e+"rule: fingerprint = SHA-256 of the 32 salt bytes followed by the file bytes"+e;}
+function parseSalt(t){var r={};t.split(/\r?\n/).forEach(function(l){l=l.trim();var m=/^(salt|txid|fingerprint|file):\s*(.*)$/.exec(l);if(m)r[m[1]]=m[2].trim()});
+ if(r.salt)r.salt=r.salt.toLowerCase();if(!r.salt||!isFp(r.salt))return null;return r;}
+
+// ---------- 1. stamp ----------
+$("sgo").onclick=async function(){var f=$("sfile").files[0],out=$("sout");
+ if(!f){out.innerHTML='<p class="bad">Choose a file first.</p>';return}
+ var priv=document.querySelector('input[name=kind]:checked').value==="priv",salt=null;
+ if(priv){salt=new Uint8Array(32);crypto.getRandomValues(salt)}
+ this.disabled=true;var btn=this;
+ try{var fp=await hashFile(f,salt,function(p){out.innerHTML='<p class="note">Reading the file: '+p+'%</p>'});}
+ catch(e){out.innerHTML='<p class="bad">Could not read the file.</p>';btn.disabled=false;return}
+ btn.disabled=false;
+ var h='<table><tr><td>File</td><td>'+esc(f.name)+' ('+f.size.toLocaleString()+' bytes)</td></tr><tr><td>'+(priv?'Salted fingerprint':'Fingerprint')+'</td><td class="mono">'+fp+'</td></tr></table>';
+ if(priv){var saltName=f.name+".qdcsalt";
+  h+='<p><b>Step A.</b> Save the secret salt file now and keep it with your file. <b>Without it this stamp can never be proved.</b> Do not share it until you want to prove the file.</p><button id="ssave">Save '+esc(saltName)+'</button> <span id="ssaved" class="note"></span>';
+  h+='<div id="scmd" style="display:none">';
+ } else h+='<div id="scmd">';
+ h+='<p><b>'+(priv?'Step B. ':'')+'Write it into the chain with your own wallet</b> (pick one):</p>'+
+  '<p class="note">Quidcoin Wallet app: menu <b>Window &gt; Console</b>, paste this line, press Enter:</p><code class="cmd">senddata '+fp+' hex</code>'+
+  '<p class="note">Node in PowerShell (with the <span class="mono">q</span> line from the manual):</p><code class="cmd">q senddata '+fp+' hex</code>'+
+  '<p class="note">It answers with a transaction id. Write it down'+(priv?' (you can add a line <span class="mono">txid: ...</span> at the end of the .qdcsalt file)':'')+'. After the next block (about 5 minutes) and the explorer update, check it in part 2 and download the certificate.</p></div>';
+ out.innerHTML=h;
+ if(priv){$("ssave").onclick=function(){download(saltName,saltFileText(f.name,salt,fp),"text/plain");$("ssaved").textContent="Saved to your Downloads. Check it is there, then do Step B.";$("scmd").style.display="block"}}
+};
+
+// ---------- 2. check ----------
+var listCache=null;
+async function loadList(){if(listCache)return listCache;var r=await fetch("../fingerprints.txt",{cache:"no-store"});if(!r.ok)throw new Error("http "+r.status);
+ var m={};(await r.text()).split("\n").forEach(function(l){var p=l.trim().split("|");if(p.length>=4&&isFp(p[0])){(m[p[0]]=m[p[0]]||[]).push({h:+p[1],tx:p[2],t:+p[3]})}});
+ for(var k in m)m[k].sort(function(a,b){return a.h-b.h});listCache=m;setTimeout(function(){listCache=null},60000);return m;}
+$("vgo").onclick=async function(){var out=$("vout"),f=$("vfile").files[0],sf=$("vsalt").files[0],typed=$("vfp").value.trim().toLowerCase(),fp,salt=null,si=null,name="";
+ out.innerHTML="";this.disabled=true;var btn=this;
+ try{
+  if(f){if(sf){si=parseSalt(await sf.text());if(!si){out.innerHTML='<p class="bad">That salt file has no valid salt line.</p>';return}salt=unhex(si.salt)}
+   fp=await hashFile(f,salt,function(p){out.innerHTML='<p class="note">Reading the file: '+p+'%</p>'});name=f.name;}
+  else if(isFp(typed)){fp=typed;name="(fingerprint only)"}
+  else{out.innerHTML='<p class="bad">Choose a file, or paste a 64-character fingerprint.</p>';return}
+  var own='<p class="note">Check with your own node too (strongest):</p><code class="cmd">q findstamp '+(f?('"C:\\path\\'+esc(f.name)+'"'+(sf?' "C:\\path\\'+esc(sf.name)+'"':'')):fp)+'</code>';
+  var hits=null,err="";
+  try{hits=(await loadList())[fp]||[]}catch(e){err=location.protocol==="file:"?"The explorer list can't be loaded when the page is opened from a file. Use the online page or your own node.":"Could not load the explorer's fingerprint list. Try again in a minute."}
+  var h='<table><tr><td>File</td><td>'+esc(name)+'</td></tr><tr><td>'+(salt?'Salted fingerprint':'Fingerprint')+'</td><td class="mono">'+fp+'</td></tr></table>';
+  if(err)h+='<p class="bad">'+esc(err)+'</p>';
+  else if(!hits.length)h+='<p class="bad">NOT FOUND in the chain (as listed by this explorer).</p><p class="note">'+(f&&!sf?'For a Private stamp, choose its .qdcsalt file too. ':'')+'A new stamp shows up a few minutes after it is in a block.</p>';
+  else{var a=hits[0];
+   h+='<p class="ok">FOUND: this '+(salt?'file (with this salt) ':'')+'existed on '+utc(a.t)+' (block '+a.h+').</p><table>';
+   hits.forEach(function(x){h+='<tr><td>Block <a href="../block-'+x.h+'.html#tx-'+x.tx+'">'+x.h+'</a></td><td>'+utc(x.t)+'<br><span class="mono note">'+x.tx+'</span></td></tr>'});
+   h+='</table><button id="vpdf">Download certificate (PDF)</button>';}
+  out.innerHTML=h+own;
+  if(hits&&hits.length)$("vpdf").onclick=function(){download("quidcoin-stamp-"+fp.slice(0,12)+".pdf",certificate(name,f?f.size:null,fp,!!salt,hits),"application/pdf")};
+ }catch(e){out.innerHTML='<p class="bad">Could not read the file.</p>'}
+ finally{btn.disabled=false}
+};
+
+// ---------- certificate: a small one-page PDF, made in the browser ----------
+function ascii(s){return String(s).replace(/[^\x20-\x7e]/g,"?")}
+function pdfStr(s){return"("+ascii(s).replace(/[\\()]/g,"\\$&")+")"}
+function wrap(s,n){var o=[],w=String(s).split(" "),l="";w.forEach(function(x){if((l+" "+x).trim().length>n){if(l)o.push(l);l=x}else l=(l+" "+x).trim()});if(l)o.push(l);return o}
+function certificate(name,size,fp,salted,hits){var a=hits[0],now=new Date().toISOString().replace("T"," ").slice(0,16)+" UTC",y=780,ops=[];
+ function t(font,sz,x,s){ops.push("BT /"+font+" "+sz+" Tf "+x+" "+y+" Td "+pdfStr(s)+" Tj ET")}
+ function line(label,val,mono){t("F2",10,60,label);var parts=mono?[val.slice(0,32),val.slice(32)]:wrap(val,60);parts.forEach(function(p,i){if(p)t(mono?"F3":"F1",11,190,p);if(i<parts.length-1)y-=15});y-=22}
+ t("F2",22,60,"Quidcoin timestamp certificate");y-=34;
+ t("F1",11,60,salted?"A private (salted) fingerprint of this file is written in the Quidcoin chain.":"The fingerprint of this file is written in the Quidcoin chain.");y-=16;
+ t("F1",11,60,"So the file existed, exactly as it is, at the block time below.");y-=36;
+ line("File",name);if(size!==null)line("Size",size.toLocaleString("en")+" bytes");
+ line("Kind",salted?"Private (secret salt)":"Public");line(salted?"Salted fingerprint":"Fingerprint (SHA-256)",fp,true);
+ line("First in block",String(a.h));line("Block time",utc(a.t));line("Transaction",a.tx,true);
+ if(hits.length>1)line("Also in",hits.slice(1).map(function(x){return"block "+x.h}).join(", "));
+ line("Checked on",now);y-=8;
+ t("F2",12,60,"How anyone can check it");y-=20;
+ var how=salted?["1. Take the file and its .qdcsalt file (the secret salt).","2. Salted fingerprint = SHA-256 of the 32 salt bytes followed by the file bytes.","3. On a Quidcoin node: quidcoin-cli findstamp <file> <file.qdcsalt>","   or use the stamp page of the Quidcoin explorer."]
+  :["1. Make the SHA-256 of the file. Windows PowerShell: Get-FileHash <file>","2. It must equal the fingerprint above.","3. On a Quidcoin node: quidcoin-cli findstamp <file>","   or use the stamp page of the Quidcoin explorer."];
+ how.forEach(function(s){t("F1",10,60,s);y-=15});y-=14;
+ wrap("This paper is only a convenience. The proof is the chain itself: anyone with the file can repeat the check, with no need to trust this certificate or whoever made it. It says nothing about who made the file or whether its content is true.",95).forEach(function(s){t("F1",9,60,s);y-=13});
+ var stream=ops.join("\n"),objs=["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+  "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>",
+  "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>","<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>","<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>",
+  "<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream"],pdf="%PDF-1.4\n",off=[];
+ objs.forEach(function(o,i){off.push(pdf.length);pdf+=(i+1)+" 0 obj\n"+o+"\nendobj\n"});
+ var x=pdf.length;pdf+="xref\n0 "+(objs.length+1)+"\n0000000000 65535 f \n";off.forEach(function(o){pdf+=("000000000"+o).slice(-10)+" 00000 n \n"});
+ pdf+="trailer\n<< /Size "+(objs.length+1)+" /Root 1 0 R >>\nstartxref\n"+x+"\n%%EOF\n";return pdf;}
+</script>
+</body>
+</html>

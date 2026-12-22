@@ -12,6 +12,7 @@
 # Read-only: it only calls a fixed list of reading RPC commands on your node. No JavaScript in the pages.
 param(
     [switch]$Mirror, [switch]$Preview, [switch]$Once, [switch]$ShowText, [switch]$HideText, [int]$ForkHeight = 3000,
+    [string]$SiteUrl = "https://ninigem74-source.github.io/quidcoin-explorer/",   # your public copy (for the buttons on the onion site)
     [string]$DataDir = "C:\Quidcoin\data",
     [int]$RpcPort = 27332,
     [string]$Cookie = "",
@@ -264,7 +265,7 @@ function IndexPage {
     $rew = "?"; if ($null -ne $subsidy) { $rew = Amt $subsidy }
     [void]$sb.Append((UpdateBanner $tip))
     # real-life uses (static pages on the public copy; the onion site links to them there)
-    $ub = ""; if (-not $script:Static) { $ub = "https://ninigem74-source.github.io/quidcoin-explorer/" }
+    $ub = ""; if (-not $script:Static) { $ub = $SiteUrl }
     [void]$sb.Append("<p class=`"uses`"><a class=`"btn`" href=`"${ub}stamp/index.html`">Stamp or check a file</a> <a class=`"btn`" href=`"${ub}draw/index.html`">Fair draw</a> <a class=`"btn`" href=`"${ub}uses/index.html`">What can I do with Quidcoin?</a></p>")
     foreach ($wn in @($ci.warnings)) { if ($wn) { [void]$sb.Append("<div class=`"warn`"><b>Node warning:</b> $(Esc $wn)</div>") } }
     [void]$sb.Append("<div class=`"cards`">")
