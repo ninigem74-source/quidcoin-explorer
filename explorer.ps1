@@ -103,6 +103,7 @@ form input{padding:7px;width:70%;max-width:560px;background:#1d1f31;color:#fff;b
 .tag{font-size:11px;padding:1px 6px;border-radius:9px;font-family:Segoe UI,Arial,sans-serif;white-space:nowrap}.tag.f{background:#21506b;color:#bfe9ff}.tag.v{background:#4b3a12;color:#f2d27a}.tag.t{background:#3d2b5e;color:#e2d2ff}.tag.s{background:#5b2d1d;color:#ffcfb8}.tag.r{background:#22314f;color:#bcd2ff}
 details summary{cursor:pointer;color:#8ab4ff}details{margin:4px 0}.tag.x{background:#6b3d12;color:#ffe2b8;margin-left:4px}
 .txt{white-space:pre-wrap;word-break:break-word;font-family:Segoe UI,Arial,sans-serif}.warn{background:#5a1d22;border:1px solid #e0565b;padding:10px;border-radius:6px;color:#fff;margin:10px 0}
+.btn{display:inline-block;margin:4px 6px 4px 0;padding:8px 14px;background:#7d5ab6;color:#fff;border-radius:6px;text-decoration:none;font-weight:600}
 button{padding:7px 12px;background:#7d5ab6;color:#fff;border:0;border-radius:4px}
 "@
 
@@ -262,6 +263,9 @@ function IndexPage {
     $era = [Math]::Floor([Math]::Max(0, $tip - 500) / 1750000); $cut = [int](500 + 1750000 * ($era + 1)); $yrs = Fmt (($cut - $tip) * 5 / 60 / 24 / 365.25) '0.0'
     $rew = "?"; if ($null -ne $subsidy) { $rew = Amt $subsidy }
     [void]$sb.Append((UpdateBanner $tip))
+    # real-life uses (static pages on the public copy; the onion site links to them there)
+    $ub = ""; if (-not $script:Static) { $ub = "https://ninigem74-source.github.io/quidcoin-explorer/" }
+    [void]$sb.Append("<p class=`"uses`"><a class=`"btn`" href=`"${ub}stamp/index.html`">Stamp or check a file</a> <a class=`"btn`" href=`"${ub}draw/index.html`">Fair draw</a> <a class=`"btn`" href=`"${ub}uses/index.html`">What can I do with Quidcoin?</a></p>")
     foreach ($wn in @($ci.warnings)) { if ($wn) { [void]$sb.Append("<div class=`"warn`"><b>Node warning:</b> $(Esc $wn)</div>") } }
     [void]$sb.Append("<div class=`"cards`">")
     [void]$sb.Append("<div class=`"card`">Block height<b>$tip</b>last block $(Ago $hdrs[$hdrs.Count - 1].time)</div>")
