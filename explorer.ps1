@@ -296,7 +296,7 @@ function IndexPage {
     # real-life uses (static pages on the public copy; the onion site links to them there)
     $ub = ""; if (-not $script:Static) { $ub = $SiteUrl }
     $nl = "/nodes"; if ($script:Static) { $nl = "nodes.html" }
-    [void]$sb.Append("<p class=`"uses`"><a class=`"btn`" href=`"$nl`">Nodes and seeds</a><a class=`"btn`" href=`"${ub}stamp/index.html`">Stamp or check a file</a> <a class=`"btn`" href=`"${ub}draw/index.html`">Fair draw</a> <a class=`"btn`" href=`"${ub}uses/index.html`">What can I do with Quidcoin?</a></p>")
+    [void]$sb.Append("<p class=`"uses`"><a class=`"btn`" href=`"$nl`">Nodes and seeds</a><a class=`"btn`" href=`"${ub}tools/index.html`">Tools: stamp, draw, vote and more</a></p>")
     foreach ($wn in @($ci.warnings)) { if ($wn) { [void]$sb.Append("<div class=`"warn`"><b>Node warning:</b> $(Esc $wn)</div>") } }
     [void]$sb.Append("<div class=`"cards`">")
     [void]$sb.Append("<div class=`"card`">Block height<b>$tip</b>last block $(Ago $hdrs[$hdrs.Count - 1].time)</div>")

@@ -144,7 +144,7 @@ def index_page():
     for w in (ci.get("warnings") or []):
         if w: o.append('<div class="warn"><b>Node warning:</b> %s</div>' % E(w))
     if SITE:
-        o.append('<p><a class="btn" href="/nodes">Nodes and seeds</a><a class="btn" href="%sstamp/index.html">Stamp or check a file</a><a class="btn" href="%sdraw/index.html">Fair draw</a><a class="btn" href="%suses/index.html">What can I do with Quidcoin?</a></p>' % (E(SITE), E(SITE), E(SITE)))
+        o.append('<p><a class="btn" href="/nodes">Nodes and seeds</a><a class="btn" href="%stools/index.html">Tools: stamp, draw, vote and more</a></p>' % E(SITE))
     try: peers = rpc("getconnectioncount")
     except NodeError: peers = "?"
     # per-algo hashrate from the last day of headers
