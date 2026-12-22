@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<title>Check a proof</title>
+</head>
+<body>
+<header><a href="index.html">Quidcoin tools</a><a class="sub" href="check.html">Check a proof</a><a class="sub" href="../index.html">Explorer</a></header>
+<main>
+<h1>Check a proof</h1>
+<div id="res"></div>
+<div class="box"><label>Proof, signed notice, signed sheet, or a file: <input type="file" id="f" multiple></label><p class="note">For a file from a batch, choose the file and its .qdcproof together. Files stay in your browser.</p>
+<label>Official address of the issuer, if you know it (from their own website): <input type="text" class="mono" id="want" spellcheck="false" autocomplete="off"></label><button id="go">Check</button></div>
+<div class="box note"><p><b>How to read the answer.</b> STAMPED means: this existed at that time and has not changed since. SIGNED means: the owner of that address made it. Neither means that the content is true.</p><p>A name on this page is only what the issuer typed. Compare the <b>address</b> with the one on the issuer's own website. A real code can also be copied onto a fake product or paper, so check that what you see here matches what you hold.</p><p>This page uses this explorer's copy of the chain. Your own node is the strongest check.</p></div>
+</main>
+<script type="module" src="lib/check-page.js"></script>
+</body>
+</html>

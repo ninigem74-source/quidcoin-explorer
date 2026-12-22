@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<title>QR code for paper</title>
+</head>
+<body>
+<header><a href="index.html">Quidcoin tools</a><a class="sub" href="check.html">Check a proof</a><a class="sub" href="../index.html">Explorer</a></header>
+<main>
+<h1>QR code for paper</h1>
+<p>Choose something you already stamped or signed. Print the code on the paper. Anyone who scans it with a phone camera lands on its check page.</p>
+<div class="box"><label>Your file, a proof (.qdcproof) or a signed notice (.qdcnotice): <input type="file" id="f"></label>
+<label>Words under the code: <input type="text" id="cap" value="Scan to check"></label>
+<label>Size on paper: <select id="mm"><option value="25">2.5 cm</option><option value="35" selected>3.5 cm</option><option value="50">5 cm</option></select></label>
+<label>Web address the code opens: <input type="text" id="base" class="mono"></label>
+<button id="go">Make the code</button> <button class="alt" id="png" hidden>Save as picture</button> <button class="alt" id="print" hidden>Print</button><div id="out"></div></div>
+<div id="qrs" class="qrs print" hidden></div>
+<h2>What this proves, and what it does not</h2><div class="box"><ul><li>For a file, the code opens its stamp. The person still needs the file itself to compare, because a printed page has no fingerprint.</li><li>A QR code can be copied onto another paper. The check page shows what was really stamped, so always compare that with what is printed.</li><li>For papers people should check without a file, such as certificates, use <a href="records.html">Company records</a>. Its codes carry the record's text, so the page can show it.</li></ul></div>
+</main>
+<script type="module" src="lib/qr-page.js"></script>
+</body>
+</html>

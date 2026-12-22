@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<title>Member vote</title>
+</head>
+<body>
+<header><a href="index.html">Quidcoin tools</a><a class="sub" href="check.html">Check a proof</a><a class="sub" href="../index.html">Explorer</a></header>
+<main>
+<h1>Member vote</h1>
+<p>For clubs, housing societies, teams and companies. Each listed member signs one vote with their own Quidcoin address. Anyone with the result file can count again.</p>
+<p><button class="alt" data-t="t1">1. Make a vote</button><button class="alt" data-t="t2">2. Vote</button><button class="alt" data-t="t3">3. Count</button><button class="alt" data-t="t4">4. Check a result</button></p>
+<div id="t1"><h2>Make a vote</h2><div class="box"><label>Question: <input type="text" id="q" maxlength="300"></label><label>Choices, one in each line: <textarea id="opts">Yes
+No</textarea></label><label>Last day to vote: <input type="date" id="closes"></label><label>Members' Quidcoin addresses, one in each line: <textarea id="mem" class="mono" spellcheck="false"></textarea></label><button id="mk">Make the vote file</button><div id="o1"></div></div></div>
+<div id="t2" hidden><h2>Vote</h2><div class="box"><label>Vote file from the organiser (.qdcpoll): <input type="file" id="p2"></label><div id="o2"></div><div id="ballot" hidden><label>Your choice: <select id="ch"></select></label><button id="chg">Sign this choice</button><div id="sf"></div></div></div></div>
+<div id="t3" hidden><h2>Count</h2><div class="box"><label>Vote file (.qdcpoll): <input type="file" id="p3"></label><label>All votes you received (.qdcvote): <input type="file" id="v3" multiple></label><button id="cnt">Count</button><div id="o3"></div></div></div>
+<div id="t4" hidden><h2>Check a result</h2><div class="box"><p>Checks every signature again, counts again, and lets each member see that their own vote is in.</p><label>Result file (.qdcresult): <input type="file" id="r4"></label><button id="chk">Check</button><div id="o4"></div></div></div>
+<h2>What this proves, and what it does not</h2><div class="box"><ul><li>It proves each counted vote was signed by a listed address, and that the count is right.</li><li><b>It is not secret.</b> The organiser and everyone with the result file can see how each address voted.</li><li>The organiser chooses the member list and could leave out a vote. So every member should check that their own vote is in the result.</li><li>The page can't see when a vote was signed. Stamp the vote file before voting starts and the result file when it ends.</li><li>If one address signs two different choices, neither is counted.</li><li>Good for small groups that agree to use it. Not for government elections.</li></ul></div>
+</main>
+<script type="module" src="lib/vote-page.js"></script>
+</body>
+</html>

@@ -33,6 +33,6 @@ The address is in `<that folder>/hostname`; it opens in Tor Browser.
 
     powershell -ExecutionPolicy Bypass -File explorer.ps1 -Mirror -Repo <you>/<repo> -TokenFile <token file>
 
-Uploads go over Tor (127.0.0.1:9050) by default. Turn on Pages for the `gh-pages` branch. Copy the three folders in `site/` (stamp, draw, uses) into your `gh-pages` branch once; the uploader keeps them.
+Uploads go over Tor (127.0.0.1:9050) by default. Turn on Pages for the `gh-pages` branch. Copy the four folders in `site/` (stamp, draw, uses, tools) into your `gh-pages` branch once; the uploader keeps them.
 
 Text that people write into the chain is shown behind "Show message" with a caution; `-HideText` hides it completely.
