@@ -214,6 +214,35 @@ function MiniChart($vals, [string]$col, [string]$title, [string]$summary) {
 }
 $script:SupplyCache = $null; $script:SupplyAt = [DateTime]::MinValue
 $script:CanSum = $null; $script:CanList = $null; $script:CanAt = [DateTime]::MinValue
+# Nodes announced on chain ("qdcnode:<address>"), last 30 days. Anyone can announce; nobody approves.
+$NodeRe = '^qdcnode:(([a-z2-7]{56}\.onion)|(\d{1,3}(\.\d{1,3}){3})|(\[[0-9a-f:]{2,39}\]))(:\d{1,5})?$'
+function NodesBody {
+    $rows = @(); $seen = @{}
+    if (Test-Path $TxtFile) {
+        $all = [System.IO.File]::ReadAllLines($TxtFile); $cut = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - 30 * 86400
+        for ($i = $all.Count - 1; $i -ge 0; $i--) {
+            $p = $all[$i].Split('|'); if ($p.Count -lt 5 -or [long]$p[2] -lt $cut -or [int]$p[4] -gt 120) { continue }
+            $hx = $p[3]; $by = New-Object byte[] ([int]($hx.Length / 2))
+            for ($k = 0; $k -lt $by.Length; $k++) { $by[$k] = [Convert]::ToByte($hx.Substring($k * 2, 2), 16) }
+            $t = [System.Text.Encoding]::ASCII.GetString($by).Trim().ToLower()
+            if ($t -notmatch $NodeRe) { continue }
+            $ad = $t.Substring(8); if ($ad -notmatch ':\d+$' -or $ad -match '^\[[^\]]*\]$') { $ad += ":27333" }
+            if ($seen.ContainsKey($ad)) { continue }; $seen[$ad] = 1
+            $bl = "/block/" + $p[0]; if ($script:Static) { $bl = "block-$($p[0]).html#tx-$($p[1])" }
+            $rows += "<tr><td class=`"mono`">$(Esc $ad)</td><td><a href=`"$bl`">$($p[0])</a></td><td>$(UTime $p[2])</td><td class=`"mono`">addnode=$(Esc $ad)</td></tr>"
+        }
+    }
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.Append("<h2>Nodes announced on chain</h2><p class=`"note`">Anyone can announce a node, and nobody approves it. These addresses were written into the chain by their owners in the last 30 days, and every node reads them by itself. They may be offline, and the list is not checked. A node can't steal coins or change the rules, because your node checks every block itself.</p>")
+    if ($rows.Count -eq 0) { [void]$sb.Append("<p>No node announced in the last 30 days.</p>") }
+    else { [void]$sb.Append("<table><tr><th>Node</th><th>Block</th><th>Announced</th><th>Line for quidcoin.conf</th></tr>" + ($rows -join "") + "</table>") }
+    [void]$sb.Append("<h3>Become a seed (no permission needed)</h3><ol><li>Run a node that stays online. Since 0.4 it uses Tor by default, so it has an onion address.</li>" +
+        "<li><b>Wallet:</b> File &gt; Network and sharing &gt; <b>Announce</b>. This writes qdcnode:&lt;your address&gt; into the chain for a small data fee (from block 5555 about 0.07 QDC).</li>" +
+        "<li><b>Node with a wallet (command line):</b> quidcoin-cli getnetworkinfo shows your address under localaddresses. Then: quidcoin-cli senddata qdcnode:&lt;address&gt;:27333</li>" +
+        "<li>Announce again about every 3 weeks, because nodes only use announcements from the last 30 days.</li></ol>" +
+        "<p class=`"note`">A clearnet announcement publishes your IP address. Use Tor if you don't want that. A brand-new node needs one first peer (addnode) to download the chain; after that it learns the announced nodes by itself.</p>")
+    return $sb.ToString()
+}
 # Update banner: shown until the update height is reached, then it disappears by itself.
 $UpdateHeight = 5555
 function UpdateBanner([int]$tip) {
@@ -266,7 +295,8 @@ function IndexPage {
     [void]$sb.Append((UpdateBanner $tip))
     # real-life uses (static pages on the public copy; the onion site links to them there)
     $ub = ""; if (-not $script:Static) { $ub = $SiteUrl }
-    [void]$sb.Append("<p class=`"uses`"><a class=`"btn`" href=`"${ub}stamp/index.html`">Stamp or check a file</a> <a class=`"btn`" href=`"${ub}draw/index.html`">Fair draw</a> <a class=`"btn`" href=`"${ub}uses/index.html`">What can I do with Quidcoin?</a></p>")
+    $nl = "/nodes"; if ($script:Static) { $nl = "nodes.html" }
+    [void]$sb.Append("<p class=`"uses`"><a class=`"btn`" href=`"$nl`">Nodes and seeds</a><a class=`"btn`" href=`"${ub}stamp/index.html`">Stamp or check a file</a> <a class=`"btn`" href=`"${ub}draw/index.html`">Fair draw</a> <a class=`"btn`" href=`"${ub}uses/index.html`">What can I do with Quidcoin?</a></p>")
     foreach ($wn in @($ci.warnings)) { if ($wn) { [void]$sb.Append("<div class=`"warn`"><b>Node warning:</b> $(Esc $wn)</div>") } }
     [void]$sb.Append("<div class=`"cards`">")
     [void]$sb.Append("<div class=`"card`">Block height<b>$tip</b>last block $(Ago $hdrs[$hdrs.Count - 1].time)</div>")
@@ -478,6 +508,7 @@ function Route([string]$path) {
         $txid = $Matches[1]; $b = $qs["b"]; if ($b -notmatch '^[0-9a-f]{64}$') { $b = $null }
         return TxPage $txid $b
     }
+    if ($path -eq "/nodes") { return (Page "Nodes" (NodesBody)) }
     if ($path -eq "/textsearch") {
         $tq = ([string]$qs["q"]).ToLower().Trim()
         if ($tq.Length -lt 2 -or -not (Test-Path $TxtFile)) { return (Page "Search messages" "<p>Type at least 2 letters. (The message list is made by the GitHub uploader, -Mirror.)</p>") }
@@ -650,6 +681,7 @@ function BuildMirror([int]$from) {
         [System.IO.File]::WriteAllLines($FpFile, $frows)
         [System.IO.File]::WriteAllLines($TxtFile, $trows)
         $files["texts.txt"] = ($trows -join "`n") + "`n"
+        $files["nodes.html"] = Page "Nodes" (NodesBody)
         $files["fingerprints.txt"] = ($frows -join "`n") + "`n"
         $by = @{}
         foreach ($r in $arows) { $ad = $r.Split('|')[1]; if ($touched.ContainsKey($ad)) { if (-not $by.ContainsKey($ad)) { $by[$ad] = New-Object System.Collections.Generic.List[string] }; $by[$ad].Add($r) } }

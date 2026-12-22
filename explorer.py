@@ -144,7 +144,7 @@ def index_page():
     for w in (ci.get("warnings") or []):
         if w: o.append('<div class="warn"><b>Node warning:</b> %s</div>' % E(w))
     if SITE:
-        o.append('<p><a class="btn" href="%sstamp/index.html">Stamp or check a file</a><a class="btn" href="%sdraw/index.html">Fair draw</a><a class="btn" href="%suses/index.html">What can I do with Quidcoin?</a></p>' % (E(SITE), E(SITE), E(SITE)))
+        o.append('<p><a class="btn" href="/nodes">Nodes and seeds</a><a class="btn" href="%sstamp/index.html">Stamp or check a file</a><a class="btn" href="%sdraw/index.html">Fair draw</a><a class="btn" href="%suses/index.html">What can I do with Quidcoin?</a></p>' % (E(SITE), E(SITE), E(SITE)))
     try: peers = rpc("getconnectioncount")
     except NodeError: peers = "?"
     # per-algo hashrate from the last day of headers
@@ -257,7 +257,25 @@ def address_page(ad):
     o.append("</table>")
     return page("Address", "".join(o))
 
-_fp = {"upto": -1, "map": {}}; _fp_lock = threading.Lock()
+_fp = {"upto": -1, "map": {}, "nodes": {}}; _fp_lock = threading.Lock()
+NODE_RE = re.compile(r"^qdcnode:(([a-z2-7]{56}\.onion)|(\d{1,3}(\.\d{1,3}){3})|(\[[0-9a-f:]{2,39}\]))(:\d{1,5})?$")
+def nodes_page():
+    fingerprint_lookup("")   # brings the index up to date
+    cut = time.time() - 30 * 86400
+    rows = sorted([(v, k) for k, v in _fp["nodes"].items() if v[2] >= cut], reverse=True)
+    o = ['<h2>Nodes announced on chain</h2><p class="note">Anyone can announce a node, and nobody approves it. These addresses were written into the chain by their owners in the last 30 days, and every node reads them by itself. They may be offline, and the list is not checked. A node can\'t steal coins or change the rules, because your node checks every block itself.</p>']
+    if not rows: o.append("<p>No node announced in the last 30 days.</p>")
+    else:
+        o.append("<table><tr><th>Node</th><th>Block</th><th>Announced</th><th>Line for quidcoin.conf</th></tr>")
+        for (h, txid, t), ad in rows:
+            o.append('<tr><td class="mono">%s</td><td>%s</td><td>%s</td><td class="mono">addnode=%s</td></tr>' % (E(ad), a(lblock(h), h), utime(t), E(ad)))
+        o.append("</table>")
+    o.append('<h3>Become a seed (no permission needed)</h3><ol><li>Run a node that stays online. Since 0.4 it uses Tor by default, so it has an onion address.</li>'
+             '<li><b>Wallet:</b> File &gt; Network and sharing &gt; <b>Announce</b>. This writes qdcnode:&lt;your address&gt; into the chain for a small data fee (from block 5555 about 0.07 QDC).</li>'
+             '<li><b>Node with a wallet (command line):</b> quidcoin-cli getnetworkinfo shows your address under localaddresses. Then: quidcoin-cli senddata qdcnode:&lt;address&gt;:27333</li>'
+             '<li>Announce again about every 3 weeks, because nodes only use announcements from the last 30 days.</li></ol>'
+             '<p class="note">A clearnet announcement publishes your IP address. Use Tor if you don\'t want that. A brand-new node needs one first peer (addnode) to download the chain; after that it learns the announced nodes by itself.</p>')
+    return page("Nodes", "".join(o))
 def fingerprint_lookup(h):
     # index every 32-byte data output once (from block FORK - 1000 on), then only new blocks
     with _fp_lock:
@@ -270,6 +288,12 @@ def fingerprint_lookup(h):
                     if v["scriptPubKey"].get("type") == "nulldata":
                         d = opdata(v["scriptPubKey"].get("hex", ""))
                         if len(d) == 32: _fp["map"].setdefault(d.hex(), (b["height"], tx["txid"], b["time"]))
+                        try: t = d.decode("ascii").strip().lower()
+                        except UnicodeDecodeError: t = ""
+                        if len(d) <= 120 and NODE_RE.match(t):
+                            ad = t[8:]
+                            if not re.search(r":\d+$", ad) or re.match(r"^\[[^\]]*\]$", ad): ad += ":27333"
+                            _fp["nodes"][ad] = (b["height"], tx["txid"], b["time"])
             _fp["upto"] = ht
         return _fp["map"].get(h)
 
@@ -282,6 +306,7 @@ def route(path):
     if m:
         bh = (qs.get("b") or [""])[0]
         return 200, tx_page(m.group(1), bh if HEX64.match(bh) else None)
+    if p == "/nodes": return 200, nodes_page()
     if p == "/fingerprint":
         h = (qs.get("h") or [""])[0].strip().lower()
         if not HEX64.match(h): return 200, page("Fingerprint", "<p>Type the 64-character SHA-256 of the file.</p>")
