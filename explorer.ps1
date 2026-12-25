@@ -176,7 +176,7 @@ function DataHtml([string]$hexs) {
     $txt = [System.Text.Encoding]::UTF8.GetString($by)
     $bad = ([regex]::Matches($txt, "[\x00-\x08\x0B\x0C\x0E-\x1F\x7F\uFFFD]")).Count
     if ($bad -le [Math]::Max(1, $txt.Length / 50)) {
-        $more = ""; if ($txt.Length -gt 20000) { $txt = $txt.Substring(0, 20000); $more = " ... (cut, $n bytes in all)" }
+        $more = ""; if ($txt.Length -gt 1000000) { $txt = $txt.Substring(0, 1000000); $more = " ... (cut, $n bytes in all)" }
         return "<span class=`"tag t`">Text</span> " + (HiddenText $txt $n) + $more
     }
     if ($n -eq 32) { return "<span class=`"tag t`">Fingerprint</span> <span class=`"mono`">$(Hex $by)</span>" }

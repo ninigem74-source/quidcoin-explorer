@@ -100,7 +100,7 @@ def datahtml(hx):
     d = opdata(hx)
     if not d: return "data (empty)"
     if HIDE_TEXT: return "text/data (%d bytes, hidden)" % len(d)
-    if istext(d): return '<span class="tag t">Text</span> ' + hidden_text(d.decode("utf-8", "replace")[:20000], len(d))
+    if istext(d): return '<span class="tag t">Text</span> ' + hidden_text(d.decode("utf-8", "replace")[:1000000], len(d))
     if len(d) == 32: return '<span class="tag t">Fingerprint</span> <span class="mono">%s</span>' % d.hex()
     return '<span class="tag t">Data</span> %d bytes: %s%s' % (len(d), d[:64].hex(), "..." if len(d) > 64 else "")
 def a(href, text): return E(text) if not href else '<a href="%s">%s</a>' % (E(href), E(text))
