@@ -110,6 +110,7 @@ def laddr(x): return "/address/%s" % x
 
 CSS = """body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f6f6f4;color:#222}
 header{background:#2b2b2b;color:#f2d27a;padding:10px 16px}header a{color:#f2d27a;text-decoration:none;font-weight:bold}
+header a:first-child::before{content:"";display:inline-block;width:30px;height:30px;margin-right:9px;vertical-align:-9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='248' fill='%23A98BE8'/%3E%3Ccircle cx='256' cy='256' r='222' fill='%23D2BFFA'/%3E%3Cg transform='translate(256 256) scale(0.44) translate(-404 -530)' fill='none' stroke='%233A1D78' stroke-width='100' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M500 155 C590 155 648 225 648 312 C648 440 505 515 420 588 C365 634 292 634 237 590 C187 550 160 495 160 440 C160 350 240 288 320 233 C380 192 440 155 500 155 Z'/%3E%3Cpath d='M370 468 L462 903'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 main{max-width:1000px;margin:0 auto;padding:12px}.note{font-size:13px;color:#666}
 table{border-collapse:collapse;width:100%;background:#fff;margin:8px 0 16px}
 td,th{border:1px solid #ddd;padding:5px 7px;text-align:left;font-size:14px;vertical-align:top}
@@ -348,7 +349,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(code)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(data)))
-            self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'")
+            self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'self'")
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "no-referrer")
             self.end_headers()

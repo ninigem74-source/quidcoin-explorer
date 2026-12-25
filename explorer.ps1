@@ -83,9 +83,12 @@ function LTx($txid, $blockhash, $height) {
 function LAddr($a) { if ($script:Static) { return "address-$a.html" }; return "/address/$a" }
 function A($href, $text) { if (-not $href) { return (Esc $text) }; return "<a href=`"$(Esc $href)`">$(Esc $text)</a>" }
 
+# Quidcoin symbol for the browser tab
+$TabIcon = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><circle cx='256' cy='256' r='252' fill='#D2BFFA'/><g transform='translate(256 256) scale(0.5) translate(-404 -530)' fill='none' stroke='#3A1D78' stroke-width='118' stroke-linecap='round' stroke-linejoin='round'><path d='M500 155 C590 155 648 225 648 312 C648 440 505 515 420 588 C365 634 292 634 237 590 C187 550 160 495 160 440 C160 350 240 288 320 233 C380 192 440 155 500 155 Z'/><path d='M370 468 L462 903'/></g></svg>"
 $Css = @"
 body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#11131f;color:#e8e8ee}
 header{background:#1d1f31;padding:12px 16px;border-bottom:1px solid #2c2f4a}header a{color:#f2d27a;text-decoration:none;font-weight:bold;font-size:18px}
+header a:first-child::before{content:"";display:inline-block;width:30px;height:30px;margin-right:9px;vertical-align:-9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='248' fill='%23A98BE8'/%3E%3Ccircle cx='256' cy='256' r='222' fill='%23D2BFFA'/%3E%3Cg transform='translate(256 256) scale(0.44) translate(-404 -530)' fill='none' stroke='%233A1D78' stroke-width='100' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M500 155 C590 155 648 225 648 312 C648 440 505 515 420 588 C365 634 292 634 237 590 C187 550 160 495 160 440 C160 350 240 288 320 233 C380 192 440 155 500 155 Z'/%3E%3Cpath d='M370 468 L462 903'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 main{max-width:1100px;margin:0 auto;padding:12px}a{color:#8ab4ff}
 .note{font-size:13px;color:#9a9cb4}h2,h3{color:#fff;font-weight:600}
 table{border-collapse:collapse;width:100%;background:#1d1f31;margin:8px 0 16px;border-radius:6px;overflow:hidden}
@@ -112,6 +115,8 @@ function Page([string]$title, [string]$body, [int]$refresh = 0) {
     $meta = ""; if ($refresh -gt 0) { $meta = "<meta http-equiv=`"refresh`" content=`"$refresh`">" }
     $homeLink = "/"; if ($script:Static) { $homeLink = "index.html" }
     $cssTag = "<style>$Css</style>"; if ($script:Static) { $cssTag = "<link rel=`"stylesheet`" href=`"style.css`">" }
+    $iconHref = "data:image/svg+xml," + $TabIcon.Replace("#", "%23").Replace("<", "%3C").Replace(">", "%3E"); if ($script:Static) { $iconHref = "quidcoin.svg" }
+    $cssTag = "<link rel=`"icon`" type=`"image/svg+xml`" href=`"$iconHref`">" + $cssTag
     $search = ""
     if ($script:Static) {   # address search on the GitHub copy (needs JavaScript; without it, open addresses from block pages)
         $search = "<form id=`"s`"><input id=`"q`" placeholder=`"qd1 address or block height`"> <button>Search</button></form>" +
@@ -216,6 +221,23 @@ $script:SupplyCache = $null; $script:SupplyAt = [DateTime]::MinValue
 $script:CanSum = $null; $script:CanList = $null; $script:CanAt = [DateTime]::MinValue
 # Nodes announced on chain ("qdcnode:<address>"), last 30 days. Anyone can announce; nobody approves.
 $NodeRe = '^qdcnode:(([a-z2-7]{56}\.onion)|(\d{1,3}(\.\d{1,3}){3})|(\[[0-9a-f:]{2,39}\]))(:\d{1,5})?$'
+function MessagesBody {
+    $sb = New-Object System.Text.StringBuilder
+    [void]$sb.Append("<h2>All messages on chain</h2><p class=`"note`">Every text written into the chain, newest first, with its block. $Caution Click a message to show it.</p>")
+    $all = @(); if (Test-Path $TxtFile) { $all = @([System.IO.File]::ReadAllLines($TxtFile) | Where-Object { $_ }) }
+    if ($all.Count -eq 0) { [void]$sb.Append("<p>No messages yet.</p>"); return $sb.ToString() }
+    [void]$sb.Append("<p>$($all.Count) messages.</p><table><tr><th>Block</th><th>Date</th><th>Message</th></tr>")
+    for ($i = $all.Count - 1; $i -ge 0; $i--) {
+        $p = $all[$i].Split('|'); if ($p.Count -lt 5) { continue }
+        $hx = $p[3]; $by = New-Object byte[] ([int]($hx.Length / 2))
+        for ($k = 0; $k -lt $by.Length; $k++) { $by[$k] = [Convert]::ToByte($hx.Substring($k * 2, 2), 16) }
+        $more = ""; if ([int]$p[4] -gt $by.Length) { $more = " ..." }
+        $bl = "/block/" + $p[0]; $tl = "/tx/" + $p[1]; if ($script:Static) { $bl = "block-$($p[0]).html"; $tl = "block-$($p[0]).html#tx-$($p[1])" }
+        [void]$sb.Append("<tr><td><a href=`"$bl`">$($p[0])</a></td><td>$(UTime $p[2])</td><td>$(HiddenText ([System.Text.Encoding]::UTF8.GetString($by) + $more) ([int]$p[4])) <a class=`"note`" href=`"$tl`">full text in the transaction</a></td></tr>")
+    }
+    [void]$sb.Append("</table>")
+    return $sb.ToString()
+}
 function NodesBody {
     $rows = @(); $seen = @{}
     if (Test-Path $TxtFile) {
@@ -295,8 +317,8 @@ function IndexPage {
     [void]$sb.Append((UpdateBanner $tip))
     # real-life uses (static pages on the public copy; the onion site links to them there)
     $ub = ""; if (-not $script:Static) { $ub = $SiteUrl }
-    $nl = "/nodes"; if ($script:Static) { $nl = "nodes.html" }
-    [void]$sb.Append("<p class=`"uses`"><a class=`"btn`" href=`"$nl`">Nodes and seeds</a><a class=`"btn`" href=`"${ub}tools/index.html`">Tools: stamp, draw, vote and more</a></p>")
+    $nl = "/nodes"; $ml = "/messages"; if ($script:Static) { $nl = "nodes.html"; $ml = "messages.html" }
+    [void]$sb.Append("<p class=`"uses`"><a class=`"btn`" href=`"$ml`">All messages</a><a class=`"btn`" href=`"$nl`">Nodes and seeds</a><a class=`"btn`" href=`"${ub}tools/index.html`">Tools: stamp, draw, vote and more</a></p>")
     foreach ($wn in @($ci.warnings)) { if ($wn) { [void]$sb.Append("<div class=`"warn`"><b>Node warning:</b> $(Esc $wn)</div>") } }
     [void]$sb.Append("<div class=`"cards`">")
     [void]$sb.Append("<div class=`"card`">Block height<b>$tip</b>last block $(Ago $hdrs[$hdrs.Count - 1].time)</div>")
@@ -355,7 +377,7 @@ function IndexPage {
         [void]$sb.Append("<tr><td>$(A (LBlock $hd.height $hd.hash) $hd.height)</td><td>$(UTime $hd.time)<br><span class=`"note`">$(Ago $hd.time)</span></td><td>$(Algo $hd)</td><td>$iv</td><td>$($hd.nTx)</td><td>$sz</td><td class=`"mono`">$(A (LBlock $hd.height $hd.hash) (Short $hd.hash))</td></tr>")
     }
     if (-not $script:Static) { [void]$sb.Append("</table><p class=`"note`">Home page visits on this onion site: $($script:Visits.Phone) phone, $($script:Visits.Computer) computer (only these two numbers are kept).</p><table>") }
-    [void]$sb.Append("</table><h3>Messages on chain</h3><p class=`"note`">$Caution Click to show.</p>")
+    [void]$sb.Append("</table><h3>Messages on chain</h3><p class=`"note`">$Caution Click to show. <a href=`"$ml`">All messages</a></p>")
     if ($texts.Count -eq 0) { [void]$sb.Append("<p class=`"note`">No messages yet.</p>") }
     else {
         [void]$sb.Append("<table><tr><th>Block</th><th>Date</th><th>Message</th></tr>")
@@ -508,6 +530,7 @@ function Route([string]$path) {
         $txid = $Matches[1]; $b = $qs["b"]; if ($b -notmatch '^[0-9a-f]{64}$') { $b = $null }
         return TxPage $txid $b
     }
+    if ($path -eq "/messages") { return (Page "Messages" (MessagesBody)) }
     if ($path -eq "/nodes") { return (Page "Nodes" (NodesBody)) }
     if ($path -eq "/textsearch") {
         $tq = ([string]$qs["q"]).ToLower().Trim()
@@ -584,7 +607,7 @@ function Serve {
             }
             $body = [System.Text.Encoding]::UTF8.GetBytes([string]$html)
             $hdr = "HTTP/1.0 $($script:Status)`r`nContent-Type: text/html; charset=utf-8`r`nContent-Length: $($body.Length)`r`n" +
-                   "Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'`r`n" +
+                   "Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'self'`r`n" +
                    "X-Content-Type-Options: nosniff`r`nReferrer-Policy: no-referrer`r`nConnection: close`r`n`r`n"
             $hb = [System.Text.Encoding]::ASCII.GetBytes($hdr)
             $st.Write($hb, 0, $hb.Length)
@@ -677,11 +700,14 @@ function BuildMirror([int]$from) {
             }
             if ($h % 200 -eq 0) { Write-Host "  built block $h of $tip" }
         }
+        # keep the old index files until the upload worked (restored by RestoreIndex if it fails)
+        foreach ($f in @($AddrFile, $FpFile, $TxtFile)) { if (Test-Path $f) { Copy-Item -Force $f "$f.bak" } }
         [System.IO.File]::WriteAllLines($AddrFile, $arows)
         [System.IO.File]::WriteAllLines($FpFile, $frows)
         [System.IO.File]::WriteAllLines($TxtFile, $trows)
         $files["texts.txt"] = ($trows -join "`n") + "`n"
         $files["nodes.html"] = Page "Nodes" (NodesBody)
+        $files["messages.html"] = Page "Messages" (MessagesBody)
         $files["fingerprints.txt"] = ($frows -join "`n") + "`n"
         $by = @{}
         foreach ($r in $arows) { $ad = $r.Split('|')[1]; if ($touched.ContainsKey($ad)) { if (-not $by.ContainsKey($ad)) { $by[$ad] = New-Object System.Collections.Generic.List[string] }; $by[$ad].Add($r) } }
@@ -694,6 +720,7 @@ function BuildMirror([int]$from) {
         $files["index.html"] = IndexPage
         $files[".nojekyll"] = "`n"
         $files["style.css"] = $Css
+        $files["quidcoin.svg"] = $TabIcon
         return @{ files = $files; tip = $tip; hash = $ci.bestblockhash }
     } finally { $script:Static = $false }
 }
@@ -722,7 +749,14 @@ function PublishMirror($files) {
     $r = Gh "GET" "git/ref/heads/$Branch" $null
     if ($r.code -eq "200") {
         $c = Gh "GET" "git/commits/$($r.json.object.sha)" $null
-        if ($c.code -eq "200") { $base = $c.json.tree.sha }
+        if ($c.code -eq "200" -and $c.json.tree.sha) { $base = $c.json.tree.sha }
+        else { throw "could not read the current site from GitHub ($($c.code)); nothing uploaded, will try again" }
+    }
+    elseif ($r.code -ne "404") { throw "could not read the current site from GitHub ($($r.code)); nothing uploaded, will try again" }
+    # Never replace the whole site with only a few new pages: without the old site, rebuild everything.
+    if (-not $base -and -not $files.Contains("block-0.html")) {
+        Remove-Item -Force -ErrorAction SilentlyContinue $StateFile
+        throw "the site is missing on GitHub; the next run rebuilds it from block 0"
     }
     $keys = @($files.Keys); $i = 0
     while ($i -lt $keys.Count) {   # upload in parts of 150 pages
@@ -745,7 +779,17 @@ function PublishMirror($files) {
 }
 
 # Which block to start from: the last uploaded one (its "Next" link changes), or 100 back if the chain changed.
+function RestoreIndex { foreach ($f in @($AddrFile, $FpFile, $TxtFile)) { if (Test-Path "$f.bak") { Copy-Item -Force "$f.bak" $f } } }
+$MainGenesis = "d350adfc44d3cc5fb0279f41a798d7d1cf88165c440d15c3ae734a3f90bc75b7"
 function MirrorStart {
+    # Only ever read the real Quidcoin main chain (not a test node or a wallet's node that took the RPC port).
+    $ci = Rpc "getblockchaininfo"
+    if ($ci.chain -ne "main" -or (Rpc "getblockhash" @(0)) -ne $MainGenesis) { throw "the node on port $RpcPort is not the Quidcoin main chain; nothing changed" }
+    if ($ci.initialblockdownload) { throw "the node is still syncing; nothing changed" }
+    if ((Test-Path $StateFile)) {
+        $sh = [int](([System.IO.File]::ReadAllText($StateFile)).Trim().Split(" ")[0])
+        if ([int]$ci.blocks -lt $sh - 100) { throw "the node is at block $($ci.blocks), far behind the site (block $sh); is another node using port $($RpcPort)? Nothing changed" }
+    }
     if (-not (Test-Path $StateFile) -or -not (Test-Path $AddrFile) -or -not (Test-Path $FpFile) -or -not (Test-Path $TxtFile)) { return 0 }
     $p = ([System.IO.File]::ReadAllText($StateFile)).Trim().Split(" ")
     $h = [int]$p[0]
@@ -763,8 +807,9 @@ if ($Preview) {
 elseif ($Mirror) {
     while ($true) {
         try {
+            $m = $null
             $m = BuildMirror (MirrorStart)
-            PublishMirror $m.files
+            try { PublishMirror $m.files } catch { RestoreIndex; throw }
             [System.IO.File]::WriteAllText($StateFile, "$($m.tip) $($m.hash)")
             Write-Host "$(Get-Date -Format HH:mm) mirror updated to block $($m.tip) ($($m.files.Count) pages)"
         }
