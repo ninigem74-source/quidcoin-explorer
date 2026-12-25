@@ -232,7 +232,7 @@ function MessagesBody {
         $hx = $p[3]; $by = New-Object byte[] ([int]($hx.Length / 2))
         for ($k = 0; $k -lt $by.Length; $k++) { $by[$k] = [Convert]::ToByte($hx.Substring($k * 2, 2), 16) }
         $more = ""; if ([int]$p[4] -gt $by.Length) { $more = " ..." }
-        $bl = "/block/" + $p[0]; $tl = "/tx/" + $p[1]; if ($script:Static) { $bl = "block-$($p[0]).html"; $tl = "block-$($p[0]).html#tx-$($p[1])" }
+        $bl = "/block/" + $p[0]; $tl = "/tx/" + $p[1] + "?h=" + $p[0]; if ($script:Static) { $bl = "block-$($p[0]).html"; $tl = "block-$($p[0]).html#tx-$($p[1])" }
         [void]$sb.Append("<tr><td><a href=`"$bl`">$($p[0])</a></td><td>$(UTime $p[2])</td><td>$(HiddenText ([System.Text.Encoding]::UTF8.GetString($by) + $more) ([int]$p[4])) <a class=`"note`" href=`"$tl`">full text in the transaction</a></td></tr>")
     }
     [void]$sb.Append("</table>")
@@ -385,7 +385,7 @@ function IndexPage {
             $p = $t.Split('|'); $hx = $p[3]; $by = New-Object byte[] ([int]($hx.Length / 2))
             for ($k = 0; $k -lt $by.Length; $k++) { $by[$k] = [Convert]::ToByte($hx.Substring($k * 2, 2), 16) }
             $more = ""; if ([int]$p[4] -gt $by.Length) { $more = " ..." }
-            $bl = "/block/" + $p[0]; $tl = "/tx/" + $p[1]; if ($script:Static) { $bl = "block-$($p[0]).html"; $tl = "block-$($p[0]).html#tx-$($p[1])" }
+            $bl = "/block/" + $p[0]; $tl = "/tx/" + $p[1] + "?h=" + $p[0]; if ($script:Static) { $bl = "block-$($p[0]).html"; $tl = "block-$($p[0]).html#tx-$($p[1])" }
             [void]$sb.Append("<tr><td><a href=`"$bl`">$($p[0])</a></td><td>$(UTime $p[2])</td><td>$(HiddenText ([System.Text.Encoding]::UTF8.GetString($by) + $more) ([int]$p[4])) <a class=`"note`" href=`"$tl`">transaction</a></td></tr>")
         }
         [void]$sb.Append("</table>")
@@ -513,7 +513,7 @@ function AddressPage($addr) {
     [void]$sb.Append("<p class=`"note`">Shows coins the address holds now (not its full history). New mined coins can be spent after 500 blocks.</p>")
     [void]$sb.Append("<table><tr><th>Transaction</th><th>Block</th><th>Amount</th></tr>")
     foreach ($u in (@($r.unspents) | Sort-Object height -Descending | Select-Object -First 200)) {
-        [void]$sb.Append("<tr><td class=`"mono`">$(A (LTx $u.txid $null $null) (Short $u.txid)):$($u.vout)</td><td>$(A ('/block/' + $u.height) $u.height)</td><td>$(Amt $u.amount)</td></tr>")
+        [void]$sb.Append("<tr><td class=`"mono`">$(A ('/tx/' + $u.txid + '?h=' + $u.height) (Short $u.txid)):$($u.vout)</td><td>$(A ('/block/' + $u.height) $u.height)</td><td>$(Amt $u.amount)</td></tr>")
     }
     [void]$sb.Append("</table>")
     return (Page "Address" $sb.ToString())
@@ -528,6 +528,7 @@ function Route([string]$path) {
     if ($path -match '^/block/([0-9a-f]{64}|\d{1,9})$') { return BlockPage $Matches[1] }
     if ($path -match '^/tx/([0-9a-f]{64})$') {
         $txid = $Matches[1]; $b = $qs["b"]; if ($b -notmatch '^[0-9a-f]{64}$') { $b = $null }
+        if (-not $b -and $qs["h"] -match '^\d{1,9}$') { try { $b = Rpc "getblockhash" @([int]$qs["h"]) } catch {} }   # block height given: no transaction index needed
         return TxPage $txid $b
     }
     if ($path -eq "/messages") { return (Page "Messages" (MessagesBody)) }
@@ -553,7 +554,7 @@ function Route([string]$path) {
         if (-not (Test-Path $FpFile)) { return (Page "Fingerprint" "<p>The fingerprint list is made by the GitHub uploader (-Mirror). Start it once, then try again.</p>") }
         foreach ($line in [System.IO.File]::ReadAllLines($FpFile)) {
             $p = $line.Split('|')
-            if ($p[0] -eq $fh) { return (Page "Fingerprint" "<h2>Fingerprint found</h2><p class=`"mono`">$fh</p><p>Recorded in block $(A ('/block/' + $p[1]) $p[1]) at $(UTime $p[3]). $(A ('/tx/' + $p[2]) 'Open the transaction')</p>") }
+            if ($p[0] -eq $fh) { return (Page "Fingerprint" "<h2>Fingerprint found</h2><p class=`"mono`">$fh</p><p>Recorded in block $(A ('/block/' + $p[1]) $p[1]) at $(UTime $p[3]). $(A ('/tx/' + $p[2] + '?h=' + $p[1]) 'Open the transaction')</p>") }
         }
         return (Page "Fingerprint" "<h2>Not found</h2><p class=`"mono`">$fh</p><p>This fingerprint is not in the chain (the list is updated by the GitHub uploader after each block).</p>")
     }

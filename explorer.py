@@ -254,7 +254,7 @@ def address_page(ad):
          '<p class="note">Shows coins the address holds now (not its full history). New mined coins can be spent after 500 blocks.</p>',
          '<table><tr><th>Transaction</th><th>Block</th><th>Amount</th></tr>']
     for u in us[:200]:
-        o.append('<tr><td class="mono">%s:%s</td><td>%s</td><td>%s</td></tr>' % (a(ltx(u["txid"]), short(u["txid"])), u["vout"], a(lblock(u["height"]), u["height"]), amt(u["amount"])))
+        o.append('<tr><td class="mono">%s:%s</td><td>%s</td><td>%s</td></tr>' % (a("/tx/%s?h=%d" % (u["txid"], u["height"]), short(u["txid"])), u["vout"], a(lblock(u["height"]), u["height"]), amt(u["amount"])))
     o.append("</table>")
     return page("Address", "".join(o))
 
@@ -306,6 +306,10 @@ def route(path):
     m = re.match(r"^/tx/([0-9a-f]{64})$", p)
     if m:
         bh = (qs.get("b") or [""])[0]
+        hq = (qs.get("h") or [""])[0]
+        if not HEX64.match(bh) and re.match(r"^\d{1,9}$", hq):
+            try: bh = rpc("getblockhash", int(hq))
+            except NodeError: pass
         return 200, tx_page(m.group(1), bh if HEX64.match(bh) else None)
     if p == "/nodes": return 200, nodes_page()
     if p == "/fingerprint":
@@ -313,7 +317,7 @@ def route(path):
         if not HEX64.match(h): return 200, page("Fingerprint", "<p>Type the 64-character SHA-256 of the file.</p>")
         hit = fingerprint_lookup(h)
         if not hit: return 200, page("Fingerprint", '<h2>Not found</h2><p class="mono">%s</p><p>This fingerprint is not in the chain.</p>' % h)
-        return 200, page("Fingerprint", '<h2>Fingerprint found</h2><p class="mono">%s</p><p>Recorded in block %s at %s. %s</p>' % (h, a(lblock(hit[0]), hit[0]), utime(hit[2]), a(ltx(hit[1]), "Open the transaction")))
+        return 200, page("Fingerprint", '<h2>Fingerprint found</h2><p class="mono">%s</p><p>Recorded in block %s at %s. %s</p>' % (h, a(lblock(hit[0]), hit[0]), utime(hit[2]), a("/tx/%s?h=%d" % (hit[1], hit[0]), "Open the transaction")))
     m = re.match(r"^/address/(.+)$", p)
     if m and ADDR_RE.match(m.group(1).lower()): return 200, address_page(m.group(1).lower())
     if p == "/search":
