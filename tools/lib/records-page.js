@@ -1,0 +1,21 @@
+import * as P from "./proof.js";
+import { $, esc, show, onClick, readJson } from "./ui.js";
+import { openBatch } from "./batchview.js";
+const product = location.search === "?product";
+const words = product
+  ? { h: "Genuine product check", intro: "For makers. List your products' serial numbers, sign and stamp the list once, and print a QR code for each product. A buyer scans it and sees what you listed.", li: "Maker", ph: "Product\tSerial\tMade on\nQuid Lamp\tAB-0001\t2026-12-22", lim: ["It proves the maker's address listed this exact serial number, on that date.", "<b>It can't stop copying.</b> Someone can copy a real code onto a fake product. If the same serial number turns up twice, at least one is a copy. This page does not count scans.", "The buyer must compare the maker's address with the one on the maker's own website. Anyone can type any maker's name.", "Print the serial number on the product too, so the buyer can compare it."] }
+  : { h: "Company records", intro: "Certificates, receipts, approvals, delivery notes, daily logs. One small stamp covers the whole list, and each record gets its own QR code and proof.", li: "Company or school", ph: "Name\tCourse\tDate\nAsha\tFirst aid\t2026-12-22", lim: ["It proves this exact record was in the issuer's list at the time of the stamp. It does not prove the record is true.", "Only one fingerprint goes on the chain. Your records don't. Whoever has a QR code or proof can read that one record, so leave out private details people should not see.", "Anyone can type any company's name. People should compare the signing address with the one on the company's own website.", "A record can't be deleted after it is stamped. To withdraw one, publish a <a href=\"notice.html\">signed notice</a>.", "Linking each batch to the one before shows the order, so a batch taken out of the middle is noticed."] };
+$("h").textContent = document.title = words.h; $("intro").textContent = words.intro; $("lissuer").textContent = words.li; $("rows").placeholder = words.ph; $("gen").hidden = !product;
+$("lim").innerHTML = `<h2>What this proves, and what it does not</h2><div class="box"><ul>${words.lim.map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
+$("gmake").onclick = () => { const n = Math.min(100000, Math.max(1, +$("gn").value || 1)), s = Math.max(0, +$("g1").value || 0), w = Math.max(4, String(s + n - 1).length), q = (x) => P.oneLine(x), out = ["Product\tSerial"]; for (let i = 0; i < n; i++) out.push(`${q($("gp").value) || "Product"}\t${q($("gs").value)}${String(s + i).padStart(w, "0")}`); $("rows").value = out.join("\n"); };
+$("csv").onchange = async () => { const f = $("csv").files[0]; if (f) $("rows").value = await f.text(); };
+const view = (b, name, saved) => { openBatch($("view"), b, name, saved); $("view").scrollIntoView({ behavior: "smooth" }); };
+onClick($("go"), $("out"), async () => {
+  const rows = P.parseRows($("rows").value); if (rows.length < 2) throw new Error("Paste a first row with the column names, then at least one record.");
+  const texts = P.rowsToTexts(rows), dup = texts.length - new Set(texts).size; if (product && dup) throw new Error(`${dup} lines are the same. Every product needs its own serial number.`);
+  let previous = null; const f = $("prev").files[0]; if (f) { const j = await readJson(f); if (j.type === "quidcoin-batch") previous = P.Batch.fromJSON(j).root; else if (P.sheetCover(j)) previous = j.root; else throw new Error("The batch before this one must be a .qdcbatch or .qdcsheet file."); }
+  const note = P.oneLine($("note").value) || (product ? "products" : "records");
+  show($("out"), `<p class="ok">${texts.length} records.</p><p>The first one will read:</p><div class="box pre">${esc(texts[0])}</div>${dup ? `<p class="warn">${dup} lines are the same as another line.</p>` : ""}`);
+  view(new P.Batch({ cover: { issuer: $("issuer").value, note, previous }, items: texts.map((text) => ({ text })) }), note, false);
+});
+$("open").onchange = async () => { try { const f = $("open").files[0]; if (!f) return; view(P.Batch.fromJSON(await readJson(f)), f.name.replace(/( \(\d+\))?\.qdcbatch.*$/, ""), true); show($("oout"), '<p class="ok">Opened.</p>'); } catch (e) { show($("oout"), `<p class="bad">${esc(e.message)}</p>`); } };

@@ -1,0 +1,602 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Block 5578</title><link rel="icon" type="image/svg+xml" href="quidcoin.svg"><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">Quidcoin explorer</a></header><main><form id="s"><input id="q" placeholder="qd1 address or block height"> <button>Search</button></form><script>document.getElementById('s').onsubmit=function(e){e.preventDefault();var q=document.getElementById('q').value.trim().toLowerCase();if(/^[0-9]+$/.test(q)){location.href='block-'+q+'.html'}else if(/^qd1[02-9ac-hj-np-z]+$/.test(q)){location.href='address-'+q+'.html'}else{alert('Type a qd1 address or a block height')}};</script><h2>Block 5578</h2><table><tr><th>Hash</th><td class="mono">563c621aa1c7eb64c18f3c4563197676907305f105187c191fbac519287bfce0</td></tr><tr><th>Time</th><td>2026-12-25 09:35:31 UTC</td></tr><tr><th>Transactions</th><td>3</td></tr><tr><th>Size</th><td>127.8 KB (weight 254743)</td></tr><tr><th>Mined with</th><td><span class="tag r">RandomX</span></td></tr><tr><th>Difficulty (RandomX)</th><td>0.000172351</td></tr><tr><th>Reward</th><td>21.14285714 QDC + fees 28.82603093 QDC</td></tr><tr><th>Mined to</th><td class="mono"><a href="address-qd1rpwy54q8vl24cmazur69v5s4202wpjwfsdcyynnpdpf7vywpe3g6smwf2aj.html">qd1rpwy54q8vl24cmazur69v5s4202wpjwfsdcyynnpdpf7vywpe3g6smwf2aj</a></td></tr><tr><th>Time after previous block</th><td>3.2 min</td></tr><tr><th>Previous</th><td class="mono"><a href="block-5577.html">0000000000000412cde44a0f84885e0d706067db10cc5097918b712aaf7ee89d</a></td></tr><tr><th>Next</th><td class="mono"><a href="block-5579.html">fd8bdb22b216f45730e92827c4b4ed71b870287eb6f6005d50f566e9b817d831</a></td></tr></table><h3>Transactions</h3><table id="tx-7583e168fd168d46db5864e800860aaa287b6374be9320dd96d4ebd61beaa603"><tr><th colspan="2" class="mono">Transaction <a href="block-5578.html#tx-7583e168fd168d46db5864e800860aaa287b6374be9320dd96d4ebd61beaa603">7583e168fd168d46db5864e800860aaa287b6374be9320dd96d4ebd61beaa603</a></th></tr><tr><td colspan="2" class="note">Size 180 B &middot; weight 612</td></tr><tr><td style="width:50%"><b>From</b><br>New coins (block reward)<br></td><td><b>To</b><br><span class="mono"><a href="address-qd1rpwy54q8vl24cmazur69v5s4202wpjwfsdcyynnpdpf7vywpe3g6smwf2aj.html">qd1rpwy54q8vl24cmazur69v5s4202wpjwfsdcyynnpdpf7vywpe3g6smwf2aj</a> <span class="tag f">Fast</span></span> 23.30069764 QDC<br><span class="mono">data (witness commitment)</span> 0 QDC<br></td></tr></table><table id="tx-b21b00f29b1cc46b19105f831e82383850ad9c714f6e93d91e9d5c705f99cdf3"><tr><th colspan="2" class="mono">Transaction <a href="block-5578.html#tx-b21b00f29b1cc46b19105f831e82383850ad9c714f6e93d91e9d5c705f99cdf3">b21b00f29b1cc46b19105f831e82383850ad9c714f6e93d91e9d5c705f99cdf3</a></th></tr><tr><td colspan="2" class="note">Size 90.7 KB &middot; weight 192196 &middot; fee 23.25810383 QDC</td></tr><tr><td style="width:50%"><b>From</b><br><span class="mono"><a href="address-qd1zv3fduhlsmnv5kv774mg7dwdump9e3rus08837wcelgmurtuxde5qqttnjz.html">qd1zv3fduhlsmnv5kv774mg7dwdump9e3rus08837wcelgmurtuxde5qqttnjz</a> <span class="tag v">Vault</span></span> 5.00305109 QDC<br><span class="note mono">eca68ed502...6a9f77c4:1</span><br><span class="mono"><a href="address-qd1zunhv6csxcc47fn9gvx5ruej3ts28ae37qsl8aaf5tc494zsqa3eqtzugdw.html">qd1zunhv6csxcc47fn9gvx5ruej3ts28ae37qsl8aaf5tc494zsqa3eqtzugdw</a> <span class="tag v">Vault</span></span> 21.14285714 QDC<br><span class="note mono">3012a7c38c...e51c095b:0</span><br></td><td><b>To</b><br><span class="mono"><a href="address-qd1z7hgu0urg2pdt385sz92mtku66czd2ytztc5suuw4jhqamltkne9qd6wd37.html">qd1z7hgu0urg2pdt385sz92mtku66czd2ytztc5suuw4jhqamltkne9qd6wd37</a> <span class="tag v">Vault</span></span> 2.8878044 QDC<br><span class="mono"><span class="tag t">Text</span> <details><summary>Show message (32968 bytes)</summary><div class="note">Written by users of the chain, not checked by anyone. May contain abusive or offensive language.</div><div class="txt">QUIDCOIN, EXTRA TEXT: THE DETAILS
+
+This text is for people who want the details. Nobody needs it to understand or to use Quidcoin: the eight numbered texts are enough for that. It has eight parts. Read only the ones you need.
+
+Part 1: Wallet tools, step by step (which buttons to press in the wallet)
+Part 2: Mining with a SHA-256 machine (the full setup for a SHA-256 machine)
+Part 3: More node commands (commands and settings for people who run a node)
+Part 4: Use it from programs and AI (for people who write software)
+Part 5: Formats for builders (how stamps, messages, keys and requests are built)
+Part 6: Ideas to build (what is missing and could be made)
+Part 7: Licence (the licence of the code, unchanged)
+Part 8: The symbol (the drawing of the letter Q)
+
+&quot;Text 1&quot; to &quot;text 8&quot; in the parts below are the eight numbered texts that were saved in the chain before this one. The sections of each part have their own numbers.
+There are no links here. For anything you still need, look in the Quidcoin topic on BitcoinTalk: &quot;Quidcoin (QDC)&quot;, topic number 5602219. If it is not there, ask the community.
+
+========================================
+PART 1: WALLET TOOLS, STEP BY STEP
+========================================
+
+Text 4 says what these tools are for. This part says which buttons to press. It was written for Quidcoin Wallet 0.5 (Windows). Later versions may look different.
+
+BEFORE YOU START
+
+The first start downloads the whole chain over Tor, so it can take a while.
+&quot;Settings &gt; Encrypt Wallet&quot; puts a passphrase on your keys. &quot;File &gt; Backup Wallet&quot; makes a copy. A backup on another device helps, because nobody can recover lost keys. If you forget the passphrase, nobody can open the wallet for you.
+Coins you mine can be spent after 500 blocks, about 42 hours.
+The tools below are in File &gt; Quidcoin tools, unless it says otherwise. A tool that writes to the chain asks you to confirm first, and it costs a fee.
+
+1. RECEIVE, OR ASK FOR AN EXACT AMOUNT
+Open the Receive tab. Choose Fast (daily payments, small fees) or Vault (savings, bigger payments).
+You can add an amount, a label (your name or shop) and a message.
+Press &quot;Create new receiving address&quot;. You get a QR code and a link that starts with quidcoin: and can show or send either one.
+The payer scans the code or pastes the link in the Send tab. The address and amount are then filled in.
+
+2. TIMESTAMP A FILE
+Open the tab &quot;Timestamp a file&quot; and choose one of two kinds:
+- Public: only the file&#39;s fingerprint goes into the chain. Good for photos, long documents and other files nobody could guess.
+- Private: a random secret, called a salt, is mixed into the fingerprint. Better for short or guessable files, such as a bid, a vote or a price, because others could guess those by trying.
+Choose the file and press &quot;Write its fingerprint into the chain&quot;. The file itself stays with you.
+Keep the file unchanged, together with the transaction id. A Private stamp also saves a small file next to yours that ends in .qdcsalt. Without it, a Private stamp can never be proved.
+To check later: choose the file, enter the transaction id (and the .qdcsalt file for a Private stamp), and press &quot;Check the file against that transaction&quot;. MATCH shows the date.
+By hand: a Public fingerprint is the SHA-256 of the file. A Private one is the SHA-256 of the 32 salt bytes followed by the file.
+
+3. CHECK A CERTIFICATE WITHOUT A TRANSACTION ID
+Open the tab &quot;Certificate check&quot;. Choose the file, and its .qdcsalt file if the stamp is Private.
+Press &quot;Search the chain&quot;. The wallet shows when the file was first stamped, or says NOT FOUND. &quot;Save a check report&quot; keeps the result as a small text file.
+FOUND proves that the file existed on that date. It does not prove that the content is true, or who made it.
+
+4. SAVE AND READ TEXT
+Open the tab &quot;Text&quot;, write your text and press &quot;Save this text in the chain&quot;.
+To read a text: enter its transaction id and press &quot;Read the text of that transaction&quot;.
+Everyone can read it, and it can never be removed. The limit is 1,000,000 bytes.
+
+5. SIGN A MESSAGE, OR CHECK ONE
+Open the tab &quot;Sign / verify message&quot;.
+To sign: enter one of your own addresses and your message, press &quot;Sign&quot;, then &quot;Save signature&quot;. Send the other person three things: the address, the message and the signature file.
+To check: enter the address and the message, press &quot;Load signature&quot;, then &quot;Verify&quot;. It says VALID or NOT VALID. The message has to be the same, letter for letter.
+Signing moves no coins. A date in the message shows that the signature is not an old one used again.
+
+6. SHARED VAULT, 2 OF 3 PEOPLE
+Each person opens the tab &quot;Shared vault (2 of 3)&quot; and presses &quot;Make my vault key and save it&quot;. The saved file is the secret key: whoever has two of the three can take the coins. The PUBLIC key on the screen is the one to share.
+Everyone enters the three public keys in the same order and presses &quot;Show the vault address&quot;. If all three see the same address, coins can be sent to it. A small test payment first shows that two of you can really spend from it.
+To spend: the first person enters the address and the amount, chooses their own key file, presses &quot;Start a payment (first signature)&quot; and sends the text from the box to a second person.
+The second person pastes that text, chooses their own key file and presses &quot;Add my signature and send&quot;. Before signing, it is worth asking the first person, by another way than the message itself, where the coins go.
+These key files are not inside the wallet or its backup. If two of the three files are lost, the coins are lost.
+
+7. TRADE WITH A STRANGER (ESCROW)
+Buyer, seller and a judge whom both accept each press &quot;Make my escrow key and save it&quot; in the tab &quot;Escrow&quot;. Each keeps the file secret and shares only the PUBLIC key.
+All three enter the three public keys in the boxes for buyer, seller and judge, and press &quot;Show escrow address&quot;. If everyone sees the same address, the buyer pays into it.
+Fill in where the seller gets the coins and the buyer&#39;s refund address.
+To finish: one person chooses their key file, presses &quot;Start: release to seller&quot; or &quot;Start: refund to buyer&quot;, then &quot;Save payment to file&quot;, and sends that file to a second person.
+The second person chooses their key file, presses &quot;Load payment from file&quot;, then &quot;Add my signature and send&quot;. Everything in the escrow goes out, minus a small fee.
+The judge and one side together can move the coins, so the choice of judge matters.
+
+8. LEAVE COINS TO SOMEONE
+Open the tab &quot;Inheritance&quot;. Enter the heir&#39;s name, the heir&#39;s address, the amount and a date.
+Press &quot;Make and save the heir&#39;s letter&quot;. The letter holds a signed payment that nodes accept only from about that date, and it explains to the heir what to do.
+Until then the coins stay yours. &quot;Cancel a letter&quot; brings them back, and you can make a new one. A letter covers only the coins it names, so coins you get later need a new letter.
+After the date, anyone who holds the letter can send it, and the coins still go only to the heir&#39;s address. If the letter is lost, the heir cannot use it.
+If &quot;All my coins&quot; fails because there are too many small coins, an amount or two letters works.
+
+9. TIME-LOCKED PAYMENT
+The tab &quot;Time-locked payment&quot; does the same without a letter: address, amount, &quot;Not before&quot; date, then &quot;Make and save the payment&quot;.
+After the date, anyone with the file presses &quot;Send a saved payment now&quot;. An heir uses this button too.
+If you spend those coins another way first, the saved file stops working.
+
+10. MOVE COINS FROM AN OLD KEY FILE
+This is for key lists saved as a CSV file by the early command line tools.
+Open the tab &quot;Import key file&quot;, choose the file, press &quot;1. Find coins&quot;, then &quot;2. Move them into this wallet&quot;. The coins go to new addresses of your wallet.
+Mined coins that are too new can be moved later by doing it again. Keep the old file until the payments show as confirmed.
+
+11. A NEW ADDRESS FOR EVERY MINED BLOCK
+Open the tab &quot;Mining addresses&quot;, choose Fast or Vault and how many, and press &quot;Make and save the list&quot;.
+To use it, put these two lines in quidcoin.conf instead of a mine= line, and restart: mineaddressfile=FULL_PATH_OF_THE_LIST and minethreads=2
+This gives a little privacy. The coins still belong to your wallet.
+
+12. TOR OR NORMAL INTERNET
+Open File &gt; Network and sharing.
+Tor is the default and hides your home address on the internet. The normal internet, called clearnet, is faster, but other nodes can see that address. &quot;Both&quot; reaches everyone and also shows it.
+The change works after you save it and restart the wallet.
+The same window lets you share your node&#39;s link, announce your node on the chain, or add a friend&#39;s node.
+
+13. IF THE WALLET WARNS YOU
+- &quot;CANARY MOVED&quot;: part of the cryptography may be broken. Section 8A of the whitepaper (text 7) explains it. It is safer to stop accepting payments until people understand what happened.
+- Another chain with much more work: the wallet offers a &quot;Switch&quot; button and never switches by itself. It is safer to compare block numbers with other people first.
+
+Every tool also has a command. Text 6 lists the main ones, and &quot;quidcoin-cli help&quot; lists them all.
+
+A payment cannot be undone. When a tool is new to you, a small amount is a good first try.
+
+========================================
+PART 2: MINING WITH A SHA-256 MACHINE
+========================================
+
+Text 6 has the short version. This part has the full setup and shows how to check that it works. It was written for version 0.5.
+
+HOW IT WORKS
+- You mine alone, on your own node. The node gives work to your machine, so no pool is needed.
+- RandomX blocks (processors) and SHA-256 blocks each aim for one block every 10 minutes. Each kind has its own difficulty. The reward is the same.
+- The SHA-256 difficulty is recalculated after every block. If no SHA-256 block comes for 2 hours, it halves, and again every 2 hours.
+- At most 3 SHA-256 blocks can come in a row. Then your machine waits for a RandomX block, or until there has been none for 2 hours. This waiting is normal.
+- Mined coins can be spent after 500 blocks, about 42 hours.
+- Anyone with SHA-256 machines can mine, including very large farms. If they join, a small machine finds fewer blocks. Nobody can promise you a block.
+
+WHAT YOU NEED
+- A Quidcoin node or wallet that has downloaded the whole chain and stays on.
+- A Quidcoin address, Vault (qd1z) or Fast (qd1r).
+- A SHA-256 machine that speaks the Stratum protocol, in the same home network as the computer.
+
+1. TURN ON THE MINING SERVER
+Add this line to quidcoin.conf and restart the wallet or node: stratum=3333
+If another program already uses port 3333, any other free port works. Use the same number in every step below.
+The file debug.log, in the same folder as quidcoin.conf unless you chose another data folder, then shows: Stratum: listening on 0.0.0.0:3333
+
+2. LET THE MACHINE REACH THE COMPUTER
+Windows, in PowerShell opened as administrator:
+New-NetFirewallRule -DisplayName &quot;Quidcoin mining&quot; -Direction Inbound -Protocol TCP -LocalPort 3333 -Profile Private -Action Allow
+Linux with ufw, if your home addresses start with 192.168:
+sudo ufw allow from 192.168.0.0/16 to any port 3333 proto tcp
+It is safer not to open this port on your router. The mining server has no password, so anyone who reaches it can use it.
+Find the computer&#39;s local address: ipconfig on Windows (IPv4 Address), ip a on Linux. It often looks like 192.168.1.20.
+
+3. SET UP THE MACHINE
+In its pool settings, enter:
+Address: the computer&#39;s local address, for example 192.168.1.20
+Port: 3333
+User: your Quidcoin address. Coins from your blocks go there. You can add a dot and a name, for example ADDRESS.machine1
+Password: x
+Some machines want address and port in one line, like this: stratum+tcp://192.168.1.20:3333
+Save and restart the machine.
+If the user field is too short for the address, a short name works too, but then the node needs the line mine=YOUR_ADDRESS in quidcoin.conf. Blocks then go to that address, and the computer&#39;s processor also mines RandomX.
+
+4. CHECK THAT IT WORKS
+- debug.log shows: Stratum: miner connected
+- The machine shows accepted shares. A share only proves that it is working. Only a full block pays.
+- A small machine may show a share only now and then. The line stratumdiff=100 in quidcoin.conf makes shares more frequent (the normal value is 1000). It does not change your chance of finding a block.
+- When you find a block, debug.log shows: Stratum: SHA-256d miner FOUND BLOCK
+- The wallet shows the coins as immature until 500 blocks have passed.
+
+IF IT DOES NOT WORK
+- The machine says &quot;Use your Quidcoin address (qd1...) as the user name&quot;: the address in the user field is missing or has a mistake in it.
+- No connection: compare the local address and the port, and check the firewall. The computer&#39;s local address can change after a restart of the router.
+- Connected but no work: the node may still be downloading the chain, or 3 SHA-256 blocks came in a row.
+- A machine on a node that is stuck wastes its work. Comparing the block number with another node or an explorer shows this.
+
+TO STOP
+Put the old pool settings back in the machine, remove the stratum line and restart the node.
+
+Electricity can cost more than the coins are worth. Rules and taxes for mining differ by country.
+
+========================================
+PART 3: MORE NODE COMMANDS
+========================================
+
+Text 6 lists the main commands. This part has the rest, and settings that help to run a node. It was written for version 0.5. &quot;quidcoin-cli help&quot; lists every command, and &quot;quidcoin-cli help COMMAND&quot; explains one.
+
+HOW TO RUN A COMMAND
+The node has to be running. With the Windows wallet, its window has to be open.
+Linux: ./bin/quidcoin-cli COMMAND
+Windows, with the wallet: paste this line once in each PowerShell window. After that, q stands for quidcoin-cli:
+function q { $input | &amp; &quot;$env:LOCALAPPDATA\Programs\Quidcoin Wallet\quidcoin-cli.exe&quot; -datadir=&quot;$env:APPDATA\Quidcoin-Wallet&quot; @args }
+Windows, with a separate node, for example in C:\Quidcoin:
+function q { $input | &amp; &quot;C:\Quidcoin\quidcoin-cli.exe&quot; -datadir=C:\Quidcoin\data @args }
+&quot;Loading&quot; or &quot;Verifying blocks&quot; means that the node is still starting. If more than one wallet is open, add -rpcwallet=NAME before the command.
+&quot;Authorization failed&quot; can mean that another Quidcoin program on this computer answered instead. Two programs cannot share one command port. Either close the other one and restart this one, or give this one its own port with two lines in its quidcoin.conf, server=1 and rpcport=27342, and restart it. quidcoin-cli with the same data folder then finds that port by itself.
+In the examples, words in CAPITALS stand for your own values.
+
+1. WALLET
+Make a wallet on a plain node: createwallet NAME
+Open one: loadwallet NAME
+Balance: getbalance
+Latest payments: listtransactions
+One payment and its confirmations: gettransaction TRANSACTION_ID
+Set a passphrase: encryptwallet &quot;PASSPHRASE&quot;
+Unlock for 10 minutes: walletpassphrase &quot;PASSPHRASE&quot; 600
+Copy the wallet: backupwallet FULL_PATH
+Bring a copy back: restorewallet NEW_NAME FULL_PATH
+A passphrase typed as a command can stay in the history of the command window. The wallet window does not have this problem.
+
+2. STAMPS AND TEXTS
+Private stamp: stampfile FULL_PATH true (saves a .qdcsalt file next to yours; without it, the stamp cannot be proved)
+Find a private stamp: findstamp FULL_PATH SALT_FILE_PATH
+Check a file against one transaction: checkstamp FULL_PATH TRANSACTION_ID, and add the salt file path for a private stamp
+Write a fingerprint you made yourself: senddata FINGERPRINT hex
+
+3. MESSAGES
+A signature is long: about 7,000 characters for Fast, about 40,000 for Vault. On Linux it is easy to keep it in a file:
+quidcoin-cli signmessage ADDRESS &quot;MESSAGE&quot; &gt; sig.txt
+quidcoin-cli verifymessage ADDRESS &quot;$(cat sig.txt)&quot; &quot;MESSAGE&quot;
+On Windows, a Vault signature is too long for the command line, so it goes in another way:
+q signmessage ADDRESS &quot;MESSAGE&quot; | Set-Content -Encoding ascii sig.txt
+&quot;ADDRESS&quot;, (Get-Content sig.txt -Raw).Trim(), &quot;MESSAGE&quot; | q -stdin verifymessage
+The answer is true or false.
+
+4. TIME-LOCKED PAYMENT
+Make one: sendtimelocked ADDRESS AMOUNT BLOCKS
+288 blocks are about one day, and 105,000 are about one year. The answer holds the signed payment (hex). Keep it in a file.
+Send it after that block: sendrawtransaction HEX
+Cancel it: canceltimelocked FILE_PATH
+Until it is sent, the coins stay yours.
+
+5. SHARED VAULT OR ESCROW, 2 OF 3
+Each person makes a key: pqgetnewkey
+The &quot;privkey&quot; is secret. The &quot;pubkey&quot; is the one to share.
+Linux: quidcoin-cli pqcreatemultisig &#39;[&quot;PUBKEY1&quot;,&quot;PUBKEY2&quot;,&quot;PUBKEY3&quot;]&#39;
+Windows: &#39;[&quot;PUBKEY1&quot;,&quot;PUBKEY2&quot;,&quot;PUBKEY3&quot;]&#39; | q -stdin pqcreatemultisig
+This shows the vault address. The order of the keys has to be the same for everyone. For an escrow, the usual order is buyer, seller, judge.
+First signature: sharedvaultpay PUBKEY1,PUBKEY2,PUBKEY3 ADDRESS AMOUNT KEY_FILE (the word all instead of an amount pays out everything)
+Save the &quot;hex&quot; from the answer in a file and pass it on.
+Second signature, which also sends it: sharedvaultsign PUBKEY1,PUBKEY2,PUBKEY3 PAYMENT_FILE KEY_FILE
+
+6. OLD KEY FILES
+Count the coins without moving them: sweepkeyfile FILE_PATH ADDRESS 3 true
+Move them: sweepkeyfile FILE_PATH ADDRESS
+
+7. ASK FOR A PAYMENT
+paymentrequest ADDRESS 2.5 &quot;SHOP NAME&quot; &quot;NOTE&quot; gives a text that starts with quidcoin: and any QR program can turn it into a code.
+
+8. YOUR NODE AND THE NETWORK
+Own address and connections: getnetworkinfo
+Who is connected: getpeerinfo
+Add a node now: addnode ADDRESS:27333 add
+Keep it after a restart: the line addnode=ADDRESS:27333 in quidcoin.conf
+Mining and difficulty: getmininginfo
+All coins in existence: gettxoutsetinfo (this takes a while)
+Canary addresses: getcanaryinfo
+Stop the node: stop
+
+9. IF THE CHAIN SPLITS
+getchainsplit shows whether your node sees another chain with more work.
+switchchain moves your node to that chain, even if many blocks are undone. By itself, the node never undoes more than 100 blocks. It is safer to compare block numbers and block hashes with several other people first, because an attacker can also make a chain.
+
+10. USEFUL LINES FOR QUIDCOIN.CONF
+network=tor, network=clearnet or network=both: how the node connects. Tor is the default. With the other two, other nodes can see your home address on the internet.
+proxy=127.0.0.1:9050: where Tor listens, if it is not in the usual place.
+txindex=1: needed for readdata and checkstamp. findstamp works without it. Text 6 says that finding stamps needs this line too: that was a mistake.
+prune=5000: keeps only about the newest 5,000 MB of blocks. It cannot be used together with txindex=1, and new nodes cannot get old blocks from you. findstamp then searches only the blocks you still have, so NOT FOUND does not prove that there is no stamp.
+adddnsseed=HOSTNAME: also ask this server for node addresses. Anyone may run such a server.
+minethreads=2: how many processor threads mine.
+Lines like proxy=, onlynet= and bind= win over network=.
+
+11. IF THE NODE IS STUCK
+- Compare the block number with another node or an explorer.
+- An old version stops at a rule change. Installing the newer version and starting it once with -reindex checks all blocks again. Coins and keys stay.
+- If the node has no connections, add an address by hand (section 8 of this part).
+- The file debug.log in the data folder shows what happened. It can contain your own addresses, so read it before you share it.
+
+========================================
+PART 4: USE IT FROM PROGRAMS AND AI
+========================================
+
+Any program, script or AI agent can use Quidcoin through a node on the same computer. It needs no account and no permission. Three uses: pay and get paid, stamp files, and sign what it writes. This was written for version 0.5.
+
+1. HOW TO TALK TO THE NODE
+The node listens on 127.0.0.1, port 27332, only for programs on the same computer. Send an HTTP POST with JSON like this:
+{&quot;jsonrpc&quot;:&quot;1.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;getblockcount&quot;,&quot;params&quot;:[]}
+The name and password are in the file .cookie in the node&#39;s data folder, written as NAME:PASSWORD. The node makes a new one at every start. Data folders: %APPDATA%\Quidcoin-Wallet for the Windows wallet, ~/.quidcoin on Linux.
+If quidcoin.conf has a line rpcport=, use that port instead. An answer with status 401 means that the name or password is wrong, or that another Quidcoin program on this computer answered (see part 3).
+
+Python, without extra packages (put your own folder in the first line after the import):
+
+import base64, http.client, json
+COOKIE = &quot;/home/me/.quidcoin/.cookie&quot;
+def q(method, *params, wallet=&quot;&quot;):
+    login = base64.b64encode(open(COOKIE).read().strip().encode()).decode()
+    c = http.client.HTTPConnection(&quot;127.0.0.1&quot;, 27332, timeout=600)
+    c.request(&quot;POST&quot;, &quot;/wallet/&quot; + wallet if wallet else &quot;/&quot;,
+              json.dumps({&quot;jsonrpc&quot;: &quot;1.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: method, &quot;params&quot;: list(params)}),
+              {&quot;Authorization&quot;: &quot;Basic &quot; + login, &quot;Content-Type&quot;: &quot;application/json&quot;})
+    r = json.loads(c.getresponse().read())
+    if r[&quot;error&quot;]: raise Exception(r[&quot;error&quot;][&quot;message&quot;])
+    return r[&quot;result&quot;]
+print(q(&quot;getblockcount&quot;))
+
+Any other language works the same way. &quot;quidcoin-cli help COMMAND&quot; explains each command.
+
+2. PAY AND GET PAID
+New address for an order: q(&quot;getnewaddress&quot;, &quot;order-123&quot;, &quot;fast&quot;)
+Text for a QR code: q(&quot;paymentrequest&quot;, ADDRESS, 2.5, &quot;My shop&quot;, &quot;order 123&quot;)
+How much has arrived, with at least 1 confirmation: q(&quot;getreceivedbyaddress&quot;, ADDRESS, 1)
+Pay someone: q(&quot;sendtoaddress&quot;, ADDRESS, 2.5)
+How many confirmations: q(&quot;gettransaction&quot;, TRANSACTION_ID)[&quot;confirmations&quot;]
+Balance: q(&quot;getbalance&quot;)
+
+Example that waits for a payment:
+
+import time
+a = q(&quot;getnewaddress&quot;, &quot;order-123&quot;, &quot;fast&quot;)
+print(&quot;Please pay 2.5 QDC to&quot;, a)
+while q(&quot;getreceivedbyaddress&quot;, a, 1) &lt; 2.5: time.sleep(60)
+print(&quot;Paid&quot;)
+
+More confirmations are safer for larger amounts: 6 for small payments, 60 for large ones.
+
+3. STAMP WHAT YOU MAKE
+A stamp shows that a file or an answer existed on a date. Only its fingerprint goes into the chain.
+Stamp a file: q(&quot;stampfile&quot;, FULL_PATH)
+Stamp a text your program made:
+
+import hashlib
+text = &quot;the answer of the AI&quot;
+f = hashlib.sha256(text.encode()).hexdigest()
+print(q(&quot;senddata&quot;, f, &quot;hex&quot;)[&quot;txid&quot;])
+
+Later, find it without the transaction id: q(&quot;findstamp&quot;, f)
+This works without the line txindex=1 in quidcoin.conf. Reading a text with readdata does need that line. The Windows wallet has it already.
+Each stamp costs about 0.07 QDC at today&#39;s reward. For many files, make a list of their fingerprints and stamp the list. One stamp then covers all of them, as long as you keep the list.
+
+4. SIGN WHAT YOU WRITE
+An address can sign a text, and anyone can check it. No coins move. A program can have its own address and sign everything it publishes.
+Sign: s = q(&quot;signmessage&quot;, ADDRESS, &quot;MESSAGE&quot;)
+Check: q(&quot;verifymessage&quot;, ADDRESS, s, &quot;MESSAGE&quot;) gives True or False
+If the message holds a date and the fingerprint of the work, one signature shows who made it and exactly what was made. A stamp of the same work shows when.
+
+5. SAFER WITH LITTLE RISK
+- A payment cannot be undone. A program can check the address and the amount before it sends.
+- An AI can be tricked by a text that it reads. A separate wallet with only a small amount limits what it can lose: q(&quot;createwallet&quot;, &quot;agent&quot;), then add wallet=&quot;agent&quot; to each call.
+- Whoever can read the .cookie file can spend the coins of an unlocked wallet. It is safer to keep port 27332 closed to other computers, and to leave the settings rpcallowip and rpcbind alone.
+- A daily limit in your own program, and a question to a person above that limit, help too.
+
+========================================
+PART 5: FORMATS FOR BUILDERS
+========================================
+
+The whitepaper (text 7) has the rules of the chain. This part has the formats that the wallet and node use on top of them, so that anyone can build a tool that works with stamps, messages, keys and requests made by others. It describes version 0.5. &quot;||&quot; means joined together. All hashes are over bytes, not over text written in hex.
+
+1. DATA ON THE CHAIN
+A payment carries data in an output with value 0. Its script is the byte 0x6a (OP_RETURN) followed by the data as one push, encoded as in Bitcoin. A reader joins the pushes if there are several.
+There is no marker for the kind of data. A 32-byte item is usually a fingerprint. Anything else is usually UTF-8 text.
+
+2. FILE STAMP
+Public: SHA256(file bytes), 32 bytes.
+Private: SHA256(salt || file bytes). The salt is 32 random bytes.
+The .qdcsalt file is plain text. The line that matters is &quot;salt: &quot; followed by 64 hex characters. The other lines only explain it.
+The date of a stamp is the time of the block that holds it.
+
+3. SIGNED MESSAGE
+digest = SHA256(SHA256(L1 || &quot;Quidcoin Signed Message:&quot; || newline || L2 || message))
+L1 is the length of the first text with its newline: 25, one byte. L2 is the length of the message in bytes. Both use Bitcoin&#39;s compact size format.
+signature = Base64(public key || signature bytes)
+Vault: 64 + 29,792 bytes, SLH-DSA-SHA2-256s. Fast: 1,952 + 3,309 bytes, ML-DSA-65. Both in pure mode, with context &quot;Quidcoin&quot;, over the 32-byte digest.
+To check: hash the public key as in section 9 of the whitepaper, compare it with the address, then check the signature.
+A Shared vault address cannot sign a message in version 0.5.
+
+4. KEYS OF THE WALLET
+One master key makes all addresses, by BIP32. Each path ends in a normal 32-byte private key, called s here. The quantum-safe key is made from s:
+Vault, path m/86h/0h/0h/0/i:
+a = HMAC-SHA512(key &quot;Quidcoin/pq-hd&quot;, byte 0 || s)
+b = HMAC-SHA512(key &quot;Quidcoin/pq-hd&quot;, byte 1 || s)
+SK.seed = first 32 bytes of a. SK.prf = last 32 bytes of a. PK.seed = first 32 bytes of b. These three go into the SLH-DSA key generation (FIPS 205).
+Fast, path m/84h/0h/0h/0/i:
+seed = first 32 bytes of HMAC-SHA512(key &quot;Quidcoin/mldsa-hd&quot;, s). It goes into the ML-DSA key generation (FIPS 204).
+Change addresses use 1 instead of the last 0 before i.
+In a list of descriptors, pq(...) means Vault and mq(...) means Fast.
+Whoever has the master key has all coins of the wallet. The wallet does not use a list of words as a backup.
+
+5. SHARED VAULT KEYS
+These are random and are not made from the master key. The secret key has 128 bytes: SK.seed || SK.prf || PK.seed || PK.root. The public key is its last 64 bytes.
+The key file is plain text with the lines &quot;public key: &quot; and &quot;private key: &quot;, both in hex.
+
+6. PAYMENT REQUEST
+quidcoin:ADDRESS?amount=2.50&amp;label=NAME&amp;message=NOTE
+All parts after the address are optional. The amount is in QDC. Special characters in label and message are written as % and two hex digits, as in web addresses.
+
+7. NODE ANNOUNCEMENT
+Data text: qdcnode:ADDRESS:PORT
+At most 120 bytes in total. The address is an onion address or an IP address, not a name. Without a port, 27333 is used. Nodes use announcements from blocks of the last 30 days.
+
+8. TIME-LOCKED PAYMENT
+A normal signed payment in hex, with Bitcoin&#39;s lock time set to a block number. The chain accepts it only in a later block than that number.
+
+9. MINING HEADER
+The 80-byte block header is the same as in Bitcoin. The block hash is always SHA256(SHA256(header)), also for RandomX blocks. For RandomX, the work is checked with the RandomX hash of the header instead.
+
+========================================
+PART 6: IDEAS TO BUILD
+========================================
+
+Quidcoin has no company and no official services. If something is missing, anyone can build it and run it, on the normal internet or over Tor. You do not need permission. These are wishes, not promises. When this was written, none of the first three existed.
+
+1. A WALLET IN THE BROWSER
+A website where people can use Quidcoin without installing anything.
+- The keys are made in the visitor&#39;s browser, and every payment is signed there. The site never sees a key.
+- All the uses from text 4: pay, stamp and check a file, sign a message, shared vault, time-locked payment, save a text.
+- The builder runs a node behind the site to read balances and pass on payments.
+A visitor has to trust that the site sends honest code each time. Open code that anyone can run with their own node makes this better, and small amounts are safer there.
+
+2. MINING IN THE BROWSER
+A Start button that mines RandomX and pays to the visitor&#39;s own address. It is slow. It is fair only if it runs after the visitor pressed Start and stops when they press Stop, never in secret.
+
+3. ASK FOR SOME QDC
+A page where someone new posts an address and a short note, and people who have coins can send a little. Nothing is owed back.
+
+4. SMALLER IDEAS
+- An app for phones.
+- A plugin for shops that shows a payment request and waits for confirmations.
+- A place to talk, where messages disappear after some time.
+- More explorers, run by different people.
+- Programs for other computers, such as Mac.
+- A way to build the programs so that everyone gets exactly the same file.
+
+5. HARDER QUESTIONS
+- Vault signatures are big, so only about 60 Vault payments fit in a block. Smaller safe signatures, or a second layer for small payments, could help.
+- The size of a block is 2 MB. Bigger blocks carry more payments, but they make it harder to run a node at home.
+- When the block reward becomes very small, fees have to pay the miners. Nobody knows yet whether that will be enough.
+A change to the rules needs most people who run nodes and mine to agree. Text 6 describes a safer way to do it.
+
+WHAT WORKS WELL ON A CHAIN
+The best uses are the ones that the chain can check by itself, without trusting a person: a payment, a stamp, a signature, a vault that needs two of three keys.
+A chain cannot check whether something in the outside world is true. A tool that says so clearly is more useful than one that hides it.
+
+Whoever runs a service is responsible for it, and for the law where they live. To show what you built, or to find others who want to help, use the Quidcoin topic on BitcoinTalk.
+
+========================================
+PART 7: LICENCE
+========================================
+
+This is the licence of the Quidcoin code, unchanged. It is the MIT licence, the same as for Bitcoin Core, on which Quidcoin is built. In short: you may use, copy, change, publish and sell the code, if the licence text stays with it, and nobody gives you a guarantee. The full text counts, not this summary. Some parts made by others have licences of their own, which are in the source code next to those parts.
+
+The MIT License (MIT)
+
+Copyright (c) 2009-2026 The Bitcoin Core developers
+Copyright (c) 2009-2026 Bitcoin Developers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+========================================
+PART 8: THE SYMBOL
+========================================
+
+The symbol of Quidcoin is a hand-drawn letter Q on a light violet coin. Below is the drawing itself, written as text in the SVG format. It has the same MIT licence as the code (part 7), so anyone may use it, also in a changed form.
+
+To see it: copy everything from the line that starts with &lt;svg to the end, save it as a file named symbol.svg, and open that file in a web browser. The web address in the first line is only the name of the SVG format. Nothing is loaded from it.
+
+Colours: coin #D2BFFA, rim #A98BE8, letter #3A1D78.
+
+&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 512 512&quot;&gt;
+  &lt;circle cx=&quot;256&quot; cy=&quot;256&quot; r=&quot;248&quot; fill=&quot;#A98BE8&quot;/&gt;
+  &lt;circle cx=&quot;256&quot; cy=&quot;256&quot; r=&quot;222&quot; fill=&quot;#D2BFFA&quot;/&gt;
+  &lt;g transform=&quot;translate(256 256) scale(.44) translate(-404 -530)&quot;&gt;
+  &lt;g fill=&quot;none&quot; stroke=&quot;#3A1D78&quot; stroke-width=&quot;84&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+    &lt;path d=&quot;M500 155 C590 155 648 225 648 312 C648 440 505 515 420 588 C365 634 292 634 237 590 C187 550 160 495 160 440 C160 350 240 288 320 233 C380 192 440 155 500 155 Z&quot;/&gt;
+    &lt;path d=&quot;M370 468 L462 903&quot;/&gt;
+  &lt;/g&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;</div></details></span> 0 QDC<br></td></tr></table><table id="tx-298c801f8710c2379f3ddc58ff008803d9a0364cf1d87e9e67940634f8a11bf3"><tr><th colspan="2" class="mono">Transaction <a href="block-5578.html#tx-298c801f8710c2379f3ddc58ff008803d9a0364cf1d87e9e67940634f8a11bf3">298c801f8710c2379f3ddc58ff008803d9a0364cf1d87e9e67940634f8a11bf3</a></th></tr><tr><td colspan="2" class="note">Size 36.9 KB &middot; weight 61611 &middot; fee 5.5679271 QDC</td></tr><tr><td style="width:50%"><b>From</b><br><span class="mono"><a href="address-qd1ztj06397x028zaj4tyz2l0qhjqjdx39ed4c95hvxdwn70kh4zdmrq285hga.html">qd1ztj06397x028zaj4tyz2l0qhjqjdx39ed4c95hvxdwn70kh4zdmrq285hga</a> <span class="tag v">Vault</span></span> 11.62754992 QDC<br><span class="note mono">cc1af2e7b3...2d1979b1:1</span><br></td><td><b>To</b><br><span class="mono"><span class="tag t">Text</span> <details><summary>Show message (7828 bytes)</summary><div class="note">Written by users of the chain, not checked by anyone. May contain abusive or offensive language.</div><div class="txt">QUIDCOIN, TEXT 8 OF 8: VERIFY IT YOURSELF
+
+You do not have to trust anyone who gives you a Quidcoin file or text, not even the helpers. This text holds fingerprints. With them you can check whether a copy is the original, wherever you got it.
+
+A fingerprint (SHA-256) is a line of 64 characters made from a file. If one letter of the file changes, the fingerprint is different. The size below is in bytes.
+
+1. THE SEVEN TEXTS BEFORE THIS ONE
+Each entry has the title, the size, the block, the transaction and the fingerprint of the text.
+
+Text 1, What is Quidcoin: 1623 bytes, block 5562
+transaction b2f058bf03d8048a4cd6e919b706de1e8989a2c1dd78ecb4580b47b4acd43acd
+fingerprint f891d04bb1de609442678c56356831c2d80df57ed0fb6b583c760559b7bdd83f
+
+Text 2, Core idea: 1833 bytes, block 5564
+transaction f4f5dd2bfa61a25409adf75145bfa5fe54246533809f495c0b11d2a481079e45
+fingerprint 48546c8d77c7fd5511eef925d424cf1e106d8d42b6a66dcf3e8cffaaadf969e2
+
+Text 3, History: 2170 bytes, block 5566
+transaction cd30cd6c52de7b777027b680d76ebefbf129dd191b72daab1b5444dcde952495
+fingerprint e6ac42deae1ea9f59cf3eaec53655da3ee18c55aa196c713e3fec1582bf7764a
+
+Text 4, Real-life uses: 2518 bytes, block 5568
+transaction ed9c173867ad8ad603f317abd184871f085fb1bb97efd7b278d3705b9c0f24c9
+fingerprint d7016030ab765e831c80ce78071b3c7700623ab50ef228dd0bee82209556c8ad
+
+Text 5, Limits and risks: 2221 bytes, block 5568
+transaction 459b960cafe0870366e71ee899777bc2e0fa2e2ea7bfd9b13ebdc18410bbe7b7
+fingerprint 5c291c7cb2fcd94e10669a59f1772fc76f1a5704f05a8aeb67f4b907c3326d39
+
+Text 6, Run it yourself: 5058 bytes, block 5570
+transaction cc1af2e7b3312b3d7d920c70fdab0254ed5fa47598c15c9990b6319f2d1979b1
+fingerprint f556c30a24becb998ef6211d5268e040e40fc39ab3f7256ed9bb74f9e43dab60
+
+Text 7, Whitepaper: 20552 bytes, block 5571
+transaction eca68ed50240df86ed1aceb69a1db3098aa54e2cec56458e9fcbde7f6a9f77c4
+fingerprint 709d30d1a6c57bee676d05ed2515dc34ccffe4523d42bca940a6dec96ad834d8
+
+2. THE EXTRA TEXT AFTER THIS ONE
+One long text with the details is saved after this one, for people who want them: wallet tools, mining with a SHA-256 machine, node commands, use from programs, formats, ideas, the licence and the symbol. Its transaction cannot be listed here. The Quidcoin topic on BitcoinTalk should name it. The fingerprint shows whether a text you find is the right one.
+
+Extra text, The details: 32968 bytes
+fingerprint c9be7c9497268995e2f195943022939e6d9049bf1be8af71531aa4f059903f37
+
+3. THE PROGRAMS, THE SOURCE CODE AND THE OTHER FILES
+These are the files of version 0.5 as they were published on 25 December 2026. They are too big for the chain, so only their fingerprints are here.
+
+b028769f3852a9368ab10bd754ff01ebb741f84a2fa658c9aff82a631bc6ecfc   (COPYING)
+
+053e8797375554adfd3b331ecb2ebc4d4ef301fe0b8949d4cb09d6c87a268843   (PROGRAMS-AND-AI.md)
+
+0b392d43d03667a8826758664b0e9002dd2ec5d65b89dc633649ff0aee3fd2fc   (Quidcoin-Manual.pdf)
+
+60716c003698f2fef3e6f2f8a762ccd8cfae34f98581388ff0854162352a8309   (Quidcoin-SHA256-Mining-Guide.txt)
+
+a85e556ba59b5c2d828baa4ed2d703ed763f119466f38ae8e3b3a96368bc8ccf   (Quidcoin-Update-3000-Manual.txt)
+
+9737d403f598a5600d2f3255f63836ba9c3a117649e488c6b01d4b5ced153280   (Quidcoin-Update-5555-Manual.txt)
+
+9e9c01526457817617139854c0b0c6b1d4bff15da41c0cfad225d355a59db767   (Quidcoin-Wallet-0.5-Manual.txt)
+
+26efe4228897fcd0bb921ef995670269fd2e9406be82abfe1f871cfb28581581   (Quidcoin-Wallet-Manual.txt)
+
+443ecf5b1b630b979528072f29aaf3bf1a49cb4ecb143471993dc9e23e90e6ff   (Quidcoin-Wallet-SHA256.txt)
+
+8a224445c3d24ec3d776b2cdb1b1168695d491404e7d24bfa3c31f2fad5d77ef   (Quidcoin-Wallet-Setup-SHA256.txt)
+
+cb8bcb804049e794c25e8d9a5617b11097e37677a49dab9a2a1914197b27acdc   (Quidcoin-Wallet-Setup.exe)
+
+c353cf5cde930943bfe72d4cca8d6f95ffad54c5236921eeac7f2c17cf3d447f   (Quidcoin-Wallet-windows.zip)
+
+44494dd4b32f2450e433a79b93975acc3b6f06cec80d0de9f365e341bdde66a0   (Quidcoin-linux-aarch64.tar.gz)
+
+c895f631d90cbd8356ba9d61f4aebb851db0bd85003a73ae16020a2085c0b355   (Quidcoin-linux-x86_64.tar.gz)
+
+c91d8da4e7cc51cc64d7151a52a56b7a11eb76c627ab75e9be61472d99c7549b   (Quidcoin-windows-x64.zip)
+
+f6b3591b22f2d8a7958c097ac45ac6e4a9c8075e03f1ef8ac7673ada09c7a22c   (RUN-QUIDCOIN.md)
+
+f7e4a3a9db2b7eafcce49f09c31e322b9cf946e2666fa6f2da3bb4b2e7088800   (SECURITY.md)
+
+058cb93f733ad1373816b42e53c3e0878ca39edc457df2e8b9c785f8c090412e   (WHITEPAPER.md)
+
+ec3176eeb89899f4666591992057948a3bcb869caaac05bd2726890f3908a803   (quidcoin-source.zip)
+
+ebd96c77bbac85c338c320f413eebabd1d38c5f9f1f7d33e0c76c7fccfd80d76   (quidcoin-symbol.svg)
+
+The list of these fingerprints is also a file. Its own fingerprint:
+cc1cbad0b5caf58ff5118a275d079116cde0e6727e933f2b86e6143741098094   (SHA256SUMS.txt)
+The source code at the same moment, as a Git commit: 6eafdce0644b23c4af39a5fdd5a1e598002e8b33
+
+4. CHECK A FILE
+Windows, in PowerShell: Get-FileHash &quot;FULL_PATH&quot;
+Linux: sha256sum &quot;FULL_PATH&quot;
+Compare the 64 characters with the list above. Capital or small letters make no difference.
+The same: it is the original, whoever gave it to you. Different: it is another version or a changed file. An honest newer version is also different, so read who made it and what changed.
+
+5. CHECK A TEXT IN THE CHAIN
+Any explorer shows the texts, but an explorer is a website that someone runs. Some explorers show only the first part of a long text. Your own node is the safer way. The node must run with txindex=1 in quidcoin.conf. The Windows wallet does this by itself.
+To read: in the wallet, File &gt; Quidcoin tools &gt; Text, enter the transaction and press &quot;Read the text of that transaction&quot;.
+To get the fingerprint on Linux, put the transaction in place of TX:
+quidcoin-cli readdata TX | python3 -c &quot;import json,sys,hashlib; print(hashlib.sha256(bytes.fromhex(json.load(sys.stdin)[0][&#39;hex&#39;])).hexdigest())&quot;
+In Windows PowerShell, with the wallet open, put the transaction in place of TX in the first of these three lines:
+$h = (&amp; &quot;$env:LOCALAPPDATA\Programs\Quidcoin Wallet\quidcoin-cli.exe&quot; &quot;-datadir=$env:APPDATA\Quidcoin-Wallet&quot; readdata TX | Out-String | ConvertFrom-Json).hex
+$b = [byte[]]@(for ($i = 0; $i -lt $h.Length; $i += 2) { [Convert]::ToByte($h.Substring($i, 2), 16) })
+[BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($b)).Replace(&quot;-&quot;, &quot;&quot;).ToLower()
+&quot;Authorization failed&quot; can mean that another Quidcoin program on the same computer answered. Close it, restart the wallet and try again.
+
+6. CHECK THE CHAIN ITSELF
+Your node checks every block and every rule from the first block on, so you do not have to believe this text.
+First block (quidcoin-cli getblockhash 0): d350adfc44d3cc5fb0279f41a798d7d1cf88165c440d15c3ae734a3f90bc75b7
+All coins in existence (quidcoin-cli gettxoutsetinfo): never more than the schedule in the whitepaper allows.
+If your node and other people&#39;s nodes show the same block hash for the same block number, you all see the same chain (quidcoin-cli getblockhash NUMBER).
+
+7. WHAT THIS PROVES, AND WHAT IT DOES NOT
+It proves that these files and texts existed when this block was made, and that a copy with the same fingerprint has not been changed.
+It does not prove that they are free of mistakes. The code was built with AI assistance and has not been audited. There is no guarantee and no promise of value.
+Anyone can save a text that looks like this one. The original is the transaction named in the Quidcoin topic on BitcoinTalk: &quot;Quidcoin (QDC)&quot;, topic number 5602219. If the topic is gone, compare several copies and look at the dates of their blocks: this text was saved on or soon after 25 December 2026, a few blocks after the seven texts above.
+Later versions, by the same helpers or by anyone else, have other fingerprints. None of them is official. Each person chooses which program to run.
+
+Nobody needs your private key, your wallet file or your password to check anything.</div></details></span> 0 QDC<br><span class="mono"><a href="address-qd1z3sjfezhqqacamcqyqjj64t7tldzr9zsvntsce3sd8zh36nvm6f4qm64vtv.html">qd1z3sjfezhqqacamcqyqjj64t7tldzr9zsvntsce3sd8zh36nvm6f4qm64vtv</a> <span class="tag v">Vault</span></span> 6.05962282 QDC<br></td></tr></table><p class="note">Under development. Built with AI assistance. No guarantees. This copy has every block and is refreshed after each new block (at most every 2 minutes). Live search and balances: onion site.</p></main></body></html>

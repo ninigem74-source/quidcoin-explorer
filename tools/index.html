@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='252' fill='%23D2BFFA'/%3E%3Cg transform='translate(256 256) scale(0.5) translate(-404 -530)' fill='none' stroke='%233A1D78' stroke-width='118' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M500 155 C590 155 648 225 648 312 C648 440 505 515 420 588 C365 634 292 634 237 590 C187 550 160 495 160 440 C160 350 240 288 320 233 C380 192 440 155 500 155 Z'/%3E%3Cpath d='M370 468 L462 903'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<title>Quidcoin tools</title>
+</head>
+<body>
+<header><a href="index.html">Quidcoin tools</a><a class="sub" href="check.html">Check a proof</a><a class="sub" href="../index.html">Explorer</a></header>
+<main>
+<h1>Quidcoin tools</h1>
+<p>Free tools to prove things and check them. Your files stay in your browser: nothing is uploaded and nobody tracks you. To write a stamp into the chain you use your own Quidcoin wallet.</p>
+<h2>Check something</h2>
+<div class="grid">
+<a class="card" href="check.html"><b>Check a proof</b>Open a proof file, a signed notice, or a link from a QR code.</a>
+<a class="card" href="../stamp/index.html"><b>Check a file</b>See if a file has its own stamp, and get a certificate.</a>
+</div>
+<h2>Prove something</h2>
+<div class="grid">
+<a class="card" href="../stamp/index.html"><b>Stamp one file</b>Prove a file existed on a date.</a>
+<a class="card" href="batch.html"><b>Stamp many files at once</b>One small stamp for thousands of files. Each can be proved alone.</a>
+<a class="card" href="qr.html"><b>QR code for paper</b>Print a code on a document that opens its check page.</a>
+<a class="card" href="notice.html"><b>Signed notice</b>A public message anyone can check is really from you.</a>
+<a class="card" href="records.html"><b>Company records</b>Certificates, receipts, logs: one QR code for each record.</a>
+<a class="card" href="records.html?product"><b>Genuine product check</b>Serial numbers listed and signed by the maker.</a>
+</div>
+<h2>Decide something</h2>
+<div class="grid">
+<a class="card" href="vote.html"><b>Member vote</b>One signed vote for each listed member. Anyone can count again.</a>
+<a class="card" href="../draw/index.html"><b>Fair draw</b>A future block picks the winners. Free draws only.</a>
+</div>
+<h2>More</h2>
+<div class="grid">
+<a class="card" href="../uses/index.html"><b>What else can I do?</b>Payments, shared vault, escrow, inheritance, text on the chain.</a>
+<a class="card" href="../index.html"><b>Explorer</b>Blocks, transactions, nodes.</a>
+</div>
+<h2 id="rules">The rules, for people who write programs</h2>
+<div class="box note">
+<p>All hashes are SHA-256. Text is UTF-8 with \n line ends.</p>
+<ul>
+<li><b>Batch:</b> item 0 is the cover text (issuer, note, count, previous batch). Leaf = H(0x00, 16 salt bytes, content hash). Node = H(0x01, left, right). A last node without a partner moves up unchanged (the RFC 6962 tree). The top is the batch fingerprint, written on the chain with <span class="mono">senddata &lt;fingerprint&gt; hex</span>. Content hash = H(file bytes) or H(record text).</li>
+<li><b>Signatures</b> are normal Quidcoin signed messages, so <span class="mono">verifymessage</span> on any node checks them too: <span class="mono">Quidcoin batch v1 &lt;fingerprint&gt;</span>, <span class="mono">Quidcoin notice v1 &lt;hash of the notice text&gt;</span>, <span class="mono">Quidcoin vote v1 &lt;hash of the poll text&gt; &lt;choice number&gt;</span>.</li>
+<li><b>Your own copy:</b> put the whole explorer copy on your site. A sheet saved as <span class="mono">tools/files/&lt;batch fingerprint&gt;.qdcsheet</span>, or a notice as <span class="mono">tools/files/&lt;notice fingerprint&gt;.qdcnotice</span>, is then found by itself when someone scans a code.</li>
+</ul></div>
+<p class="note">Experimental software, built with AI assistance. No guarantees. Follow your local laws.</p>
+</main>
+</body>
+</html>

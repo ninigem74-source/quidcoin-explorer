@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Block 5570</title><link rel="icon" type="image/svg+xml" href="quidcoin.svg"><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">Quidcoin explorer</a></header><main><form id="s"><input id="q" placeholder="qd1 address or block height"> <button>Search</button></form><script>document.getElementById('s').onsubmit=function(e){e.preventDefault();var q=document.getElementById('q').value.trim().toLowerCase();if(/^[0-9]+$/.test(q)){location.href='block-'+q+'.html'}else if(/^qd1[02-9ac-hj-np-z]+$/.test(q)){location.href='address-'+q+'.html'}else{alert('Type a qd1 address or a block height')}};</script><h2>Block 5570</h2><table><tr><th>Hash</th><td class="mono">0000000000000c9ea7d49a32102bd243e94abb913c31cfefd90f088c94538c7a</td></tr><tr><th>Time</th><td>2026-12-25 08:42:21 UTC</td></tr><tr><th>Transactions</th><td>2</td></tr><tr><th>Size</th><td>34.5 KB (weight 51503)</td></tr><tr><th>Mined with</th><td><span class="tag s">SHA-256d</span></td></tr><tr><th>Difficulty (SHA-256d)</th><td>579644</td></tr><tr><th>Reward</th><td>21.14285714 QDC + fees 3.59453837 QDC</td></tr><tr><th>Mined to</th><td class="mono"><a href="address-qd1zs5c46jynmknm9xg63zlqygsr4j48wrjuhk9emkmy9ltxkrqtnn9q4fx6hf.html">qd1zs5c46jynmknm9xg63zlqygsr4j48wrjuhk9emkmy9ltxkrqtnn9q4fx6hf</a></td></tr><tr><th>Time after previous block</th><td>11.5 min</td></tr><tr><th>Previous</th><td class="mono"><a href="block-5569.html">00000000000018a80b71b9c8155a5b83247473e022861b1a3d7eb27df5cbe2af</a></td></tr><tr><th>Next</th><td class="mono"><a href="block-5571.html">e41d5da05417a936e495b10323203f2c500077f295e67e2829e51bdbb6fe8165</a></td></tr></table><h3>Transactions</h3><table id="tx-8e5d910eafef4cb8f7b8d632a0fc10a6ee74a4e2eec957fac9cdccd49997c6c7"><tr><th colspan="2" class="mono">Transaction <a href="block-5570.html#tx-8e5d910eafef4cb8f7b8d632a0fc10a6ee74a4e2eec957fac9cdccd49997c6c7">8e5d910eafef4cb8f7b8d632a0fc10a6ee74a4e2eec957fac9cdccd49997c6c7</a></th></tr><tr><td colspan="2" class="note">Size 189 B &middot; weight 648</td></tr><tr><td style="width:50%"><b>From</b><br>New coins (block reward)<br></td><td><b>To</b><br><span class="mono"><a href="address-qd1zs5c46jynmknm9xg63zlqygsr4j48wrjuhk9emkmy9ltxkrqtnn9q4fx6hf.html">qd1zs5c46jynmknm9xg63zlqygsr4j48wrjuhk9emkmy9ltxkrqtnn9q4fx6hf</a> <span class="tag v">Vault</span></span> 21.89720502 QDC<br><span class="mono">data (witness commitment)</span> 0 QDC<br></td></tr></table><table id="tx-cc1af2e7b3312b3d7d920c70fdab0254ed5fa47598c15c9990b6319f2d1979b1"><tr><th colspan="2" class="mono">Transaction <a href="block-5570.html#tx-cc1af2e7b3312b3d7d920c70fdab0254ed5fa47598c15c9990b6319f2d1979b1">cc1af2e7b3312b3d7d920c70fdab0254ed5fa47598c15c9990b6319f2d1979b1</a></th></tr><tr><td colspan="2" class="note">Size 34.2 KB &middot; weight 50531 &middot; fee 3.59453837 QDC</td></tr><tr><td style="width:50%"><b>From</b><br><span class="mono"><a href="address-qd1zyv8axyr056mlmtwxz5aagvfecwzr6zl8f8neqrla47p92kk79n6snv38j7.html">qd1zyv8axyr056mlmtwxz5aagvfecwzr6zl8f8neqrla47p92kk79n6snv38j7</a> <span class="tag v">Vault</span></span> 15.22208829 QDC<br><span class="note mono">ed9c173867...9c0f24c9:1</span><br></td><td><b>To</b><br><span class="mono"><span class="tag t">Text</span> <details><summary>Show message (5058 bytes)</summary><div class="note">Written by users of the chain, not checked by anyone. May contain abusive or offensive language.</div><div class="txt">QUIDCOIN, TEXT 6 OF 8: RUN IT YOURSELF
+
+Quidcoin lives as long as some people run it. You do not need permission for any job below. Everyone who does one is a helper, and no helper has special power over the rules.
+
+This text has no links, because links stop working. For anything you still need, such as the program, its source code, an explorer or the address of a node, look in the Quidcoin topic on BitcoinTalk: &quot;Quidcoin (QDC)&quot;, topic number 5602219. If it is not there, ask the community for help. Text 8 has the fingerprints of the files, so you can tell whether a copy someone gives you is the original.
+
+1. RUN A NODE
+A node keeps the whole chain and checks every rule by itself.
+Windows: install the Quidcoin Wallet. It is a full node and brings its own Tor.
+Linux: unpack the program, start Tor, then run: ./bin/quidcoind
+See the block number: quidcoin-cli getblockcount
+The settings file is called quidcoin.conf. For the Windows wallet it is in %APPDATA%\Quidcoin-Wallet, on Linux in ~/.quidcoin. Restart the node after you change it.
+Tor is the default and hides your home address on the internet. To use the normal internet, add the line: network=clearnet (or network=both).
+
+2. FIND OTHER NODES
+Two starting nodes are built into the program. When this was written they were run by one helper, and they can disappear. If your node finds no others, look for an address in the topic or ask anyone who runs a node, and add the line: addnode=ADDRESS:27333
+One working address is enough. Your node learns the others from it.
+
+3. BE A STARTING NODE FOR OTHERS
+Keep your node online. The Windows wallet gets its own Tor address by itself. On the normal internet, open port 27333.
+Find your address: quidcoin-cli getnetworkinfo (look under localaddresses)
+Announce it on the chain: quidcoin-cli senddata &quot;qdcnode:ADDRESS:27333&quot;
+Repeat this about every 3 weeks, because nodes ignore announcements older than 30 days. An announced internet address stays public for good. Keep the old blocks: do not turn on pruning, because new nodes need them.
+
+4. MINE
+With a processor (this mining is called RandomX): start the node with -mine=YOUR_ADDRESS -minethreads=2
+In the Windows wallet, add these two lines to quidcoin.conf: mine=YOUR_ADDRESS and minethreads=2
+With a SHA-256 machine: add the line stratum=3333 to quidcoin.conf. In the machine, enter your computer&#39;s local address, port 3333, your Quidcoin address as the user, and x as the password. Allow this port only inside your home network, never on your router.
+New coins can be spent after 500 blocks, about 42 hours. The chain needs both kinds of miners.
+
+5. USE IT FROM THE COMMAND LINE
+New address: quidcoin-cli getnewaddress NAME (Vault), or getnewaddress NAME fast (Fast)
+Pay: quidcoin-cli sendtoaddress ADDRESS AMOUNT
+Stamp a file: quidcoin-cli stampfile FULL_PATH
+Find a stamp: quidcoin-cli findstamp FULL_PATH
+Save a text: quidcoin-cli senddata &quot;TEXT&quot;
+Read a text: quidcoin-cli readdata TRANSACTION_ID
+Sign and check: signmessage and verifymessage
+Every command: quidcoin-cli help. One command: quidcoin-cli help COMMAND
+Reading texts and finding stamps needs the line txindex=1 in quidcoin.conf. The Windows wallet has it already.
+
+6. KEEP COPIES
+The programs and the source code are too big for the chain, so please keep copies of them in more than one place, and tell others in the topic where to find them. The licence is MIT: you may copy, change and publish the code.
+
+7. BUILD IT FROM THE SOURCE CODE
+On Ubuntu 24.04 or similar, inside the source folder:
+sudo apt install build-essential cmake python3 libboost-dev libsqlite3-dev
+cmake -B build -DENABLE_IPC=OFF -DBUILD_TESTS=OFF
+cmake --build build -j4
+The programs are then in build/bin. Test changes on a private chain first: quidcoind -regtest
+
+8. REPORT AND FIX MISTAKES
+You can report any mistake, serious or small, in the Quidcoin topic on BitcoinTalk. Anyone who joins can fix it.
+If a mistake could let someone steal coins, make coins or stop nodes, how you share it is your choice. A safer way is to say first only that you found one, show the details in private to someone who can check them, and tell everyone when it is fixed, or after 30 days. If all the details are public at once, a thief can use them before anyone fixes the mistake.
+If you publish a new version, it helps others when you also publish its source code and fingerprints, say what changed, and use your own name for it.
+
+9. CHANGE THE RULES, ONLY IF PEOPLE WANT IT
+Nobody can force a change. Each person chooses which program to run. A safer way is to publish the idea and the reason first, test it on a private chain, choose a block at least 90 days ahead (about 26,000 blocks), and go on only if most people who run nodes and mine have updated. If only some of them update, the chain splits in two.
+The limit of 111,000,000 QDC, the reward schedule and &quot;no special rewards&quot; should never change. Whoever wants other numbers should start another coin with another name.
+
+Nobody who helps you ever needs your private key, your wallet file or your password.</div></details></span> 0 QDC<br><span class="mono"><a href="address-qd1ztj06397x028zaj4tyz2l0qhjqjdx39ed4c95hvxdwn70kh4zdmrq285hga.html">qd1ztj06397x028zaj4tyz2l0qhjqjdx39ed4c95hvxdwn70kh4zdmrq285hga</a> <span class="tag v">Vault</span></span> 11.62754992 QDC<br></td></tr></table><p class="note">Under development. Built with AI assistance. No guarantees. This copy has every block and is refreshed after each new block (at most every 2 minutes). Live search and balances: onion site.</p></main></body></html>
