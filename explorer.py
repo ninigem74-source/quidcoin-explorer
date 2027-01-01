@@ -13,7 +13,7 @@ RPCPORT = int(os.environ.get("QDC_RPCPORT", "27332"))
 PORT = int(os.environ.get("QDC_EXPLORER_PORT", "27380"))
 BLOCKS = 25
 FORK = int(os.environ.get("QDC_FORK_HEIGHT", "3000"))        # from here: version bit 0x100 = SHA-256d
-UPDATE_HEIGHT = int(os.environ.get("QDC_UPDATE_HEIGHT", "0"))  # >0 shows an "update before block N" banner until N
+UPDATE_HEIGHT = int(os.environ.get("QDC_UPDATE_HEIGHT", "9999"))  # >0 shows an "update before block N" banner until N
 SITE = os.environ.get("QDC_SITE_URL", "https://ninigem74-source.github.io/quidcoin-explorer/")  # public copy with the stamp/draw/uses pages
 HIDE_TEXT = os.environ.get("QDC_HIDE_TEXT", "") == "1"
 CAUTION = "Written by users of the chain, not checked by anyone. May contain abusive or offensive language."
@@ -141,7 +141,7 @@ def index_page():
     o = []
     tip = ci["blocks"]
     if UPDATE_HEIGHT and tip < UPDATE_HEIGHT:
-        o.append('<div class="warn"><b>UPDATE BEFORE BLOCK %d:</b> every node, wallet and miner must update. %d blocks left.</div>' % (UPDATE_HEIGHT, UPDATE_HEIGHT - tip))
+        o.append('<div class="warn"><b>UPDATE BEFORE BLOCK %d:</b> every node, wallet and miner must run version 0.6. %d blocks left. <a href="https://github.com/ninigem74-source/quidcoin#block-9999-update-hard-fork">What changes and why</a></div>' % (UPDATE_HEIGHT, UPDATE_HEIGHT - tip))
     for w in (ci.get("warnings") or []):
         if w: o.append('<div class="warn"><b>Node warning:</b> %s</div>' % E(w))
     if SITE:

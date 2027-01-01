@@ -266,14 +266,14 @@ function NodesBody {
     return $sb.ToString()
 }
 # Update banner: shown until the update height is reached, then it disappears by itself.
-$UpdateHeight = 5555
+$UpdateHeight = 9999
 function UpdateBanner([int]$tip) {
     if ($tip -ge $UpdateHeight) { return "" }
     $left = $UpdateHeight - $tip
-    return "<div class=`"warn`"><b>UPDATE BEFORE BLOCK $($UpdateHeight):</b> every node, wallet and miner must run version 0.4. An older node stops following the chain at block $UpdateHeight. Coins, keys, supply and rewards do not change. " +
+    return "<div class=`"warn`"><b>UPDATE BEFORE BLOCK $($UpdateHeight):</b> every node, wallet and miner must run version 0.6. An older node can stop following the chain at block $UpdateHeight. Coins, keys, supply and rewards do not change. " +
            "<b>$left blocks left</b> (about $(Fmt ($left * 5 / 60) '0.#') hours). Why and how: " +
-           "<a href=`"https://github.com/ninigem74-source/quidcoin#update-before-block-5555-hard-fork`">GitHub</a> &middot; " +
-           "<a href=`"https://bitcointalk.org/index.php?topic=5602219.msg67449725#msg67449725`">BitcoinTalk</a></div>"
+           "<a href=`"https://github.com/ninigem74-source/quidcoin#block-9999-update-hard-fork`">GitHub</a> &middot; " +
+           "<a href=`"https://bitcointalk.org/index.php?topic=5602219.msg67499244#msg67499244`">BitcoinTalk</a></div>"
 }
 # Visit count (onion site only): numbers per device type, nothing else is stored (no IP, no time, no page).
 $VisitFile = Join-Path (Split-Path $TokenFile) "visits.txt"
