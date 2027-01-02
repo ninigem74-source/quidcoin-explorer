@@ -270,7 +270,7 @@ $UpdateHeight = 9999
 function UpdateBanner([int]$tip) {
     if ($tip -ge $UpdateHeight) { return "" }
     $left = $UpdateHeight - $tip
-    return "<div class=`"warn`"><b>UPDATE BEFORE BLOCK $($UpdateHeight):</b> every node, wallet and miner must run version 0.6. An older node can stop following the chain at block $UpdateHeight. Coins, keys, supply and rewards do not change. " +
+    return "<div class=`"warn`"><b>UPDATE BEFORE BLOCK $($UpdateHeight):</b> Latest version: 0.6.2. Please use this one: <a href=`"https://github.com/ninigem74-source/quidcoin#download-version-062`">download 0.6.2</a>. It is the fixed version of 0.6 and 0.6.1. On 0.5 or older you must update, or your node can stop following the chain at block $UpdateHeight. Coins, keys, supply and rewards do not change. " +
            "<b>$left blocks left</b> (about $(Fmt ($left * 5 / 60) '0.#') hours). Why and how: " +
            "<a href=`"https://github.com/ninigem74-source/quidcoin#block-9999-update-hard-fork`">GitHub</a> &middot; " +
            "<a href=`"https://bitcointalk.org/index.php?topic=5602219.msg67499244#msg67499244`">BitcoinTalk</a></div>"

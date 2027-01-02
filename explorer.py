@@ -141,7 +141,7 @@ def index_page():
     o = []
     tip = ci["blocks"]
     if UPDATE_HEIGHT and tip < UPDATE_HEIGHT:
-        o.append('<div class="warn"><b>UPDATE BEFORE BLOCK %d:</b> every node, wallet and miner must run version 0.6. %d blocks left. <a href="https://github.com/ninigem74-source/quidcoin#block-9999-update-hard-fork">What changes and why</a></div>' % (UPDATE_HEIGHT, UPDATE_HEIGHT - tip))
+        o.append('<div class="warn"><b>UPDATE BEFORE BLOCK %d:</b> Latest version: 0.6.2. Please use this one: <a href="https://github.com/ninigem74-source/quidcoin#download-version-062">download 0.6.2</a>. It is the fixed version of 0.6 and 0.6.1. On 0.5 or older you must update, or your node can stop following the chain at block %d. Coins, keys, supply and rewards do not change. <b>%d blocks left.</b> Why and how: <a href="https://github.com/ninigem74-source/quidcoin#block-9999-update-hard-fork">GitHub</a> &middot; <a href="https://bitcointalk.org/index.php?topic=5602219.msg67499244#msg67499244">BitcoinTalk</a></div>' % (UPDATE_HEIGHT, UPDATE_HEIGHT, UPDATE_HEIGHT - tip))
     for w in (ci.get("warnings") or []):
         if w: o.append('<div class="warn"><b>Node warning:</b> %s</div>' % E(w))
     if SITE:
