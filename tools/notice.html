@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='252' fill='%23D2BFFA'/%3E%3Cg transform='translate(256 256) scale(0.5) translate(-404 -530)' fill='none' stroke='%233A1D78' stroke-width='118' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M500 155 C590 155 648 225 648 312 C648 440 505 515 420 588 C365 634 292 634 237 590 C187 550 160 495 160 440 C160 350 240 288 320 233 C380 192 440 155 500 155 Z'/%3E%3Cpath d='M370 468 L462 903'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<title>Signed notice</title>
+</head>
+<body>
+<header><a href="index.html">Quidcoin tools</a><a class="sub" href="check.html">Check a proof</a><a class="sub" href="../index.html">Explorer</a></header>
+<main>
+<h1>Signed notice</h1>
+<p>Write a public message and sign it with your Quidcoin address. Anyone can check that it is from that address and that not one letter was changed.</p>
+<div class="box"><label>From (name): <input type="text" id="from" maxlength="100"></label><label>Date: <input type="date" id="date"></label><label>Title: <input type="text" id="title" maxlength="200"></label><label>Message: <textarea id="body" style="min-height:170px"></textarea></label><button id="go">Next: sign it</button><div id="out"></div></div>
+<div id="sign" hidden><h2>Sign</h2><div class="box"><div id="sf"></div></div></div>
+<div id="done" hidden><h2>Save and share</h2><div class="box"><p>Save the notice file. Send it or put it on your website. People open it on the <a href="check.html">check page</a>.</p><button id="save">Save the notice file</button></div>
+<h2>Stamp it too (optional)</h2><div class="box"><p>The signature shows <b>who</b>. A stamp also shows <b>when</b>, so nobody can say it was written later.</p><div id="st"></div></div></div>
+<h2>What this proves, and what it does not</h2><div class="box"><ul><li>It proves the notice was signed with the key of that address. The name is only what the signer typed.</li><li>People must know which address is really yours. Put it on your official website, letterhead or profile before you need it.</li><li>It does not prove that what the notice says is true.</li><li>A signed notice can't be taken back. To correct it, sign a newer one.</li></ul></div>
+</main>
+<script type="module" src="lib/notice-page.js"></script>
+</body>
+</html>

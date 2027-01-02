@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ccircle cx='256' cy='256' r='252' fill='%23D2BFFA'/%3E%3Cg transform='translate(256 256) scale(0.5) translate(-404 -530)' fill='none' stroke='%233A1D78' stroke-width='118' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M500 155 C590 155 648 225 648 312 C648 440 505 515 420 588 C365 634 292 634 237 590 C187 550 160 495 160 440 C160 350 240 288 320 233 C380 192 440 155 500 155 Z'/%3E%3Cpath d='M370 468 L462 903'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<title>Records with a QR code</title>
+</head>
+<body>
+<header><a href="index.html">Quidcoin tools</a><a class="sub" href="check.html">Check a proof</a><a class="sub" href="../index.html">Explorer</a></header>
+<main>
+<h1 id="h">Company records</h1><p id="intro"></p>
+<div class="box"><label><span id="lissuer">Company or school</span>: <input type="text" id="issuer" maxlength="100"></label>
+<label>Note (optional) <input type="text" id="note" maxlength="200"></label>
+<div id="gen" hidden><p><b>Make serial numbers:</b></p><label>Product name: <input type="text" id="gp"></label><label>Serial starts with: <input type="text" id="gs" placeholder="AB-2026-"></label><label>First number <input type="number" id="g1" value="1" min="0"> how many <input type="number" id="gn" value="100" min="1" max="100000"></label><button class="alt" id="gmake">Fill the list below</button></div>
+<label>Records. Copy them from Excel, or paste CSV. The first row has the column names, then one record in each row: <textarea id="rows" class="mono" spellcheck="false"></textarea></label>
+<label>...or choose a CSV file: <input type="file" id="csv" accept=".csv,.txt,.tsv"></label>
+<label>Batch before this one (optional; links your batches in order): <input type="file" id="prev"></label>
+<button id="go">Make the batch</button><div id="out"></div></div>
+<h2>Open a saved batch</h2><div class="box"><label>Batch file (.qdcbatch): <input type="file" id="open"></label><div id="oout"></div></div>
+<div id="view"></div>
+<div id="lim"></div>
+</main>
+<script type="module" src="lib/records-page.js"></script>
+</body>
+</html>

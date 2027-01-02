@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Block 5568</title><link rel="icon" type="image/svg+xml" href="quidcoin.svg"><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">Quidcoin explorer</a></header><main><form id="s"><input id="q" placeholder="qd1 address or block height"> <button>Search</button></form><script>document.getElementById('s').onsubmit=function(e){e.preventDefault();var q=document.getElementById('q').value.trim().toLowerCase();if(/^[0-9]+$/.test(q)){location.href='block-'+q+'.html'}else if(/^qd1[02-9ac-hj-np-z]+$/.test(q)){location.href='address-'+q+'.html'}else{alert('Type a qd1 address or a block height')}};</script><h2>Block 5568</h2><table><tr><th>Hash</th><td class="mono">00000000000001ba22855aad953a65bb544f2d5c445b559418ffd46dc9fb5061</td></tr><tr><th>Time</th><td>2026-12-25 08:22:41 UTC</td></tr><tr><th>Transactions</th><td>3</td></tr><tr><th>Size</th><td>63.4 KB (weight 80526)</td></tr><tr><th>Mined with</th><td><span class="tag s">SHA-256d</span></td></tr><tr><th>Difficulty (SHA-256d)</th><td>584145</td></tr><tr><th>Reward</th><td>21.14285714 QDC + fees 3.4537311 QDC</td></tr><tr><th>Mined to</th><td class="mono"><a href="address-qd1zs5c46jynmknm9xg63zlqygsr4j48wrjuhk9emkmy9ltxkrqtnn9q4fx6hf.html">qd1zs5c46jynmknm9xg63zlqygsr4j48wrjuhk9emkmy9ltxkrqtnn9q4fx6hf</a></td></tr><tr><th>Time after previous block</th><td>10.2 min</td></tr><tr><th>Previous</th><td class="mono"><a href="block-5567.html">d1d3121dc6487d17d1710a7ee689e5014d0df5699586151fd87bc25f2a878448</a></td></tr><tr><th>Next</th><td class="mono"><a href="block-5569.html">00000000000018a80b71b9c8155a5b83247473e022861b1a3d7eb27df5cbe2af</a></td></tr></table><h3>Transactions</h3><table id="tx-f2a7b72f2994b93584ff2d21110b6655e7c3791e466fe98dca89fc1335ed5467"><tr><th colspan="2" class="mono">Transaction <a href="block-5568.html#tx-f2a7b72f2994b93584ff2d21110b6655e7c3791e466fe98dca89fc1335ed5467">f2a7b72f2994b93584ff2d21110b6655e7c3791e466fe98dca89fc1335ed5467</a></th></tr><tr><td colspan="2" class="note">Size 189 B &middot; weight 648</td></tr><tr><td style="width:50%"><b>From</b><br>New coins (block reward)<br></td><td><b>To</b><br><span class="mono"><a href="address-qd1zs5c46jynmknm9xg63zlqygsr4j48wrjuhk9emkmy9ltxkrqtnn9q4fx6hf.html">qd1zs5c46jynmknm9xg63zlqygsr4j48wrjuhk9emkmy9ltxkrqtnn9q4fx6hf</a> <span class="tag v">Vault</span></span> 21.55201681 QDC<br><span class="mono">data (witness commitment)</span> 0 QDC<br></td></tr></table><table id="tx-ed9c173867ad8ad603f317abd184871f085fb1bb97efd7b278d3705b9c0f24c9"><tr><th colspan="2" class="mono">Transaction <a href="block-5568.html#tx-ed9c173867ad8ad603f317abd184871f085fb1bb97efd7b278d3705b9c0f24c9">ed9c173867ad8ad603f317abd184871f085fb1bb97efd7b278d3705b9c0f24c9</a></th></tr><tr><td colspan="2" class="note">Size 31.7 KB &middot; weight 40371 &middot; fee 1.83258281 QDC</td></tr><tr><td style="width:50%"><b>From</b><br><span class="mono"><a href="address-qd1zyzv62fmtk5tzz42qlmc250fnj4zrpvmlk2zrehvkhdexh9rkxszstgn35s.html">qd1zyzv62fmtk5tzz42qlmc250fnj4zrpvmlk2zrehvkhdexh9rkxszstgn35s</a> <span class="tag v">Vault</span></span> 17.0546711 QDC<br><span class="note mono">cd30cd6c52...de952495:1</span><br></td><td><b>To</b><br><span class="mono"><span class="tag t">Text</span> <details><summary>Show message (2518 bytes)</summary><div class="note">Written by users of the chain, not checked by anyone. May contain abusive or offensive language.</div><div class="txt">QUIDCOIN, TEXT 4 OF 8: REAL-LIFE USES
+
+These uses work today. For most of them, open File &gt; Quidcoin tools in Quidcoin Wallet 0.5 (Windows). The same jobs work from the command line; text 6 says where to find the commands.
+
+1. Prove that a file existed.
+What for: a photo, a song, a contract, a design, a diploma.
+How: &quot;Timestamp a file&quot;, choose the file, write its fingerprint into the chain. The file stays with you. Later, anyone who has the same file can check it. If one letter was changed, it no longer matches.
+Limit: this proves the date, not that the content is true or that you made it.
+
+2. Check a certificate.
+What for: someone shows you a file and says it was stamped.
+How: &quot;Certificate check&quot;, choose the file. The wallet searches the chain and shows when it was first stamped, or says NOT FOUND.
+
+3. Keep words.
+What for: a family story, a promise, a letter to a child.
+How: &quot;Text&quot;, write it, save it. Anyone can read it with the transaction id.
+Limit: it is public and can never be removed. Write nothing private, and nothing about other people without their consent.
+
+4. Prove that an address is yours.
+What for: showing a buyer, a shop or a forum who you are, without moving coins.
+How: &quot;Sign / verify message&quot;.
+
+5. Pay, or ask for an exact amount.
+What for: a shop, a friend, a shared bill.
+How: in the Receive tab choose Fast for daily payments or Vault for savings, enter the amount and show the QR code.
+Limit: wait for confirmations. 6 blocks for small payments, 60 for large ones.
+
+6. Share control of coins.
+What for: a family, a club, business partners.
+How: &quot;Shared vault (2 of 3)&quot;. Three people hold one key each, and any two can spend.
+Limit: if two keys are lost, the coins are lost.
+
+7. Trade with a stranger.
+How: &quot;Escrow&quot;. The buyer pays into a 2-of-3 address held by the buyer, the seller and a judge that both sides accept. If the trade goes well, buyer and seller release the coins. If not, the judge decides with one of them.
+Limit: choose the judge with care. The judge and one side together can move the coins.
+
+8. Leave coins to someone.
+How: &quot;Inheritance&quot;. The wallet signs a payment to your heir that the network accepts only from a date you choose, and saves it as a letter file.
+Limit: until it is sent, the coins stay yours. You can cancel it, and spending those coins makes the letter useless.
+
+Storing a fingerprint costs about 0.07 QDC at today&#39;s reward, and a text costs more the longer it is.
+
+You do not need permission for any of this. Follow the law where you live.</div></details></span> 0 QDC<br><span class="mono"><a href="address-qd1zyv8axyr056mlmtwxz5aagvfecwzr6zl8f8neqrla47p92kk79n6snv38j7.html">qd1zyv8axyr056mlmtwxz5aagvfecwzr6zl8f8neqrla47p92kk79n6snv38j7</a> <span class="tag v">Vault</span></span> 15.22208829 QDC<br></td></tr></table><table id="tx-459b960cafe0870366e71ee899777bc2e0fa2e2ea7bfd9b13ebdc18410bbe7b7"><tr><th colspan="2" class="mono">Transaction <a href="block-5568.html#tx-459b960cafe0870366e71ee899777bc2e0fa2e2ea7bfd9b13ebdc18410bbe7b7">459b960cafe0870366e71ee899777bc2e0fa2e2ea7bfd9b13ebdc18410bbe7b7</a></th></tr><tr><td colspan="2" class="note">Size 31.4 KB &middot; weight 39183 &middot; fee 1.62114829 QDC</td></tr><tr><td style="width:50%"><b>From</b><br><span class="mono"><a href="address-qd1zunhv6csxcc47fn9gvx5ruej3ts28ae37qsl8aaf5tc494zsqa3eqtzugdw.html">qd1zunhv6csxcc47fn9gvx5ruej3ts28ae37qsl8aaf5tc494zsqa3eqtzugdw</a> <span class="tag v">Vault</span></span> 21.14285714 QDC<br><span class="note mono">db2b3dddde...4d602340:0</span><br></td><td><b>To</b><br><span class="mono"><span class="tag t">Text</span> <details><summary>Show message (2221 bytes)</summary><div class="note">Written by users of the chain, not checked by anyone. May contain abusive or offensive language.</div><div class="txt">QUIDCOIN, TEXT 5 OF 8: LIMITS AND RISKS
+
+Read this before you trust Quidcoin with anything important.
+
+1. The chain is small. Someone with more mining power than everyone else together can undo recent blocks, for example to take back a payment. Wait for 6 confirmations on small payments and 60 on large ones. Nodes refuse to undo more than 100 blocks, but a new node cannot always tell which chain came first.
+
+2. Big miners can come. SHA-256 blocks can be mined by the same machines that mine Bitcoin. Rules limit what they can do, but they do not make an attack impossible.
+
+3. The code may have mistakes. It was built with AI assistance and has not been audited by outside experts. The main risk is a mistake in the changes made for Quidcoin.
+
+4. &quot;Quantum-resistant&quot; is not a guarantee. Vault addresses rest on hash functions, which have been studied for a long time. Fast addresses rest on newer mathematics. If that breaks, a test coin called a canary can set off an alarm, and Fast coins can then only move to Vault addresses. But the alarm works only if the canary holds coins and the thief takes them, and a thief could be faster than you. Keep savings in Vault.
+
+5. It is slow. Because the signatures are large, a block holds about 60 Vault payments or 350 Fast ones.
+
+6. Lost keys cannot be recovered, and stolen coins cannot be returned. Make a backup, and never give your key or password to anyone.
+
+7. Text on the chain is public and permanent. That is its use and also its danger. The chain does not check whether a text is true, and anyone can write anything. Payments are public too: anyone can see which address paid which.
+
+8. It still depends on a few people. When this was written, one helper held the GitHub account, the BitcoinTalk topic, the first explorer and the two seed nodes built into the program. If nobody mines, the chain stops. If nobody keeps the old blocks, these texts are gone.
+
+9. QDC may be worth nothing. There is no promise of value, no one who buys it back, and no one who runs a market for it.
+
+10. Laws differ. Some countries limit or tax coins like this. Following them is up to you.
+
+If you find a serious mistake, please report it carefully. The security page explains how.</div></details></span> 0 QDC<br><span class="mono"><a href="address-qd1znf9zwkhr2r7wwhpsuyf7a2c8ukksf97qakuvhvguk0q93k0dkqrquz7797.html">qd1znf9zwkhr2r7wwhpsuyf7a2c8ukksf97qakuvhvguk0q93k0dkqrquz7797</a> <span class="tag v">Vault</span></span> 19.52170885 QDC<br></td></tr></table><p class="note">Under development. Built with AI assistance. No guarantees. This copy has every block and is refreshed after each new block (at most every 2 minutes). Live search and balances: onion site.</p></main></body></html>

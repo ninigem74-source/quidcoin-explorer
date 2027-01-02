@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Block 7395</title><link rel="icon" type="image/svg+xml" href="quidcoin.svg"><link rel="stylesheet" href="style.css"></head><body><header><a href="index.html">Quidcoin explorer</a></header><main><form id="s"><input id="q" placeholder="qd1 address or block height"> <button>Search</button></form><script>document.getElementById('s').onsubmit=function(e){e.preventDefault();var q=document.getElementById('q').value.trim().toLowerCase();if(/^[0-9]+$/.test(q)){location.href='block-'+q+'.html'}else if(/^qd1[02-9ac-hj-np-z]+$/.test(q)){location.href='address-'+q+'.html'}else{alert('Type a qd1 address or a block height')}};</script><h2>Block 7395</h2><table><tr><th>Hash</th><td class="mono">0000000000000bb20ba9ad47b40269c8a4dbc77fa44305f4a05b602247390722</td></tr><tr><th>Time</th><td>2027-01-01 08:01:42 UTC</td></tr><tr><th>Transactions</th><td>2</td></tr><tr><th>Size</th><td>31.3 KB (weight 38327)</td></tr><tr><th>Mined with</th><td><span class="tag s">SHA-256d</span></td></tr><tr><th>Difficulty (SHA-256d)</th><td>424995</td></tr><tr><th>Reward</th><td>21.14285714 QDC + fees 1.2687582 QDC</td></tr><tr><th>Mined to</th><td class="mono"><a href="address-qd1zzfdd2evx28kjjdrcnqusylvk2uml86pjt0pyszvxw9d9dknf7hnse6jn2u.html">qd1zzfdd2evx28kjjdrcnqusylvk2uml86pjt0pyszvxw9d9dknf7hnse6jn2u</a></td></tr><tr><th>Time after previous block</th><td>4.4 min</td></tr><tr><th>Previous</th><td class="mono"><a href="block-7394.html">a2d21cfb01a0d8ef4d33223e68768537e01b3eb4b5b3bccf17b9c568c0280605</a></td></tr><tr><th>Next</th><td class="mono"><a href="block-7396.html">0000000000000cf62aa19b09e2c42a3afd8a15508bdf2cf60506af4695ce7758</a></td></tr></table><h3>Transactions</h3><table id="tx-564c62e7ec4dafe50e58e056af46e236cb4c37af26a2e7f3b1e3201c66188445"><tr><th colspan="2" class="mono">Transaction <a href="block-7395.html#tx-564c62e7ec4dafe50e58e056af46e236cb4c37af26a2e7f3b1e3201c66188445">564c62e7ec4dafe50e58e056af46e236cb4c37af26a2e7f3b1e3201c66188445</a></th></tr><tr><td colspan="2" class="note">Size 189 B &middot; weight 648</td></tr><tr><td style="width:50%"><b>From</b><br>New coins (block reward)<br></td><td><b>To</b><br><span class="mono"><a href="address-qd1zzfdd2evx28kjjdrcnqusylvk2uml86pjt0pyszvxw9d9dknf7hnse6jn2u.html">qd1zzfdd2evx28kjjdrcnqusylvk2uml86pjt0pyszvxw9d9dknf7hnse6jn2u</a> <span class="tag v">Vault</span></span> 21.14304392 QDC<br><span class="mono">data (witness commitment)</span> 0 QDC<br></td></tr></table><table id="tx-a0bcd3d098378f13758b5f647d168b2a07a5509084884012027f956c44b54e83"><tr><th colspan="2" class="mono">Transaction <a href="block-7395.html#tx-a0bcd3d098378f13758b5f647d168b2a07a5509084884012027f956c44b54e83">a0bcd3d098378f13758b5f647d168b2a07a5509084884012027f956c44b54e83</a></th></tr><tr><td colspan="2" class="note">Size 31 KB &middot; weight 37355 &middot; fee 1.2687582 QDC</td></tr><tr><td style="width:50%"><b>From</b><br><span class="mono"><a href="address-qd1z960z3hnhu634lcrnh64hl7wjkj2q59xlgv29x3hhxvh4rv4ehpuqdp2jj3.html">qd1z960z3hnhu634lcrnh64hl7wjkj2q59xlgv29x3hhxvh4rv4ehpuqdp2jj3</a> <span class="tag v">Vault</span></span> 2.18050028 QDC<br><span class="note mono">e5bf6ba088...67c147e8:0</span><br></td><td><b>To</b><br><span class="mono"><span class="tag t">Text</span> <details><summary>Show message (1764 bytes)</summary><div class="note">Written by users of the chain, not checked by anyone. May contain abusive or offensive language.</div><div class="txt">QUIDCOIN UPDATE NOTICE: VERSION 0.6 BEFORE BLOCK 9999
+
+New rules start at block 9999, around 12 January 2027. Every node, wallet and miner needs version 0.6 before that block. An older node can end up on another chain. SHA-256 machines need no change, only the node they connect to.
+
+Why: in December 2026 the code was reviewed with the help of several AI systems. The review found real mistakes, and some could harm the chain. Version 0.6 fixes them.
+
+New rules from block 9999:
+1. A long run of blocks of one mining kind counts much less, from the 4th SHA-256 block or the 7th RandomX block in a row.
+2. A very late block never makes the next one harder than normal.
+3. RandomX and SHA-256 always keep their own difficulty.
+4. Long text in a miner&#39;s own reward payment counts in the 1 MB text limit.
+
+Version 0.6 also makes the node itself safer, so update as soon as you can.
+
+What stays the same: your coins, keys and addresses, the supply, the rewards and the fees.
+
+Text 6 says 90 days of notice is the safer way. This notice is much shorter, because the update fixes mistakes.
+
+Fingerprints (SHA-256) of the 0.6 files:
+
+99a17d8c0d91f9343dcd36774e3f95989182fef506b948c2e4bb6be15e6e9950   (Quidcoin-Wallet-Setup.exe)
+
+30a90789772c2b7b4477d92349505aa66ee4426751ac85143fddecbfc6826a9b   (Quidcoin-windows-x64.zip)
+
+da736d450e5534da73ffcc0d639076ece391242646e42e30815e18553594f194   (Quidcoin-linux-x86_64.tar.gz)
+
+2ff755206992acc9f776b2e1e34f4320a04539c58da5a7652847acf44c36dbc2   (Quidcoin-linux-aarch64.tar.gz)
+
+7bece400ae300715d362bea9b04f102d918c53fee050763c43f315be6efc5d94   (quidcoin-source.zip)
+
+If you receive a large amount from someone you do not trust, wait for more than 100 blocks.
+
+Nobody can force this update. You choose which program you run. </div></details></span> 0 QDC<br><span class="mono"><a href="address-qd1zgq9z0y4m08v9m3gzta3zkztpl2ewzydq7d7m8j66r8n02lqwg8gsumtagd.html">qd1zgq9z0y4m08v9m3gzta3zkztpl2ewzydq7d7m8j66r8n02lqwg8gsumtagd</a> <span class="tag v">Vault</span></span> 0.91174208 QDC<br></td></tr></table><p class="note">Under development. Built with AI assistance. No guarantees. This copy has every block and is refreshed after each new block (at most every 2 minutes). Live search and balances: onion site.</p></main></body></html>
